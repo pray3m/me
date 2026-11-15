@@ -29,7 +29,7 @@ const Services: FC = () => {
           <li key={image.src}>{image.alt}</li>
         ))}
       </ul>
-      <div className="overflow-hidden rounded-xl border border-border">
+      <div className="border-border overflow-hidden rounded-xl border">
         <div aria-hidden="true" className="border-border border-b py-4">
           <Marquee duration="20s">
             {LOGO_LOOP.map((image, index) => (
@@ -39,7 +39,7 @@ const Services: FC = () => {
                 alt=""
                 width={48}
                 height={48}
-                className="size-12 rounded-md border border-border bg-muted p-2 ring-1 ring-border/50 ring-offset-1 ring-offset-background"
+                className="border-border bg-muted ring-border/50 ring-offset-background size-12 rounded-md border p-2 ring-1 ring-offset-1"
               />
             ))}
           </Marquee>
@@ -48,19 +48,19 @@ const Services: FC = () => {
           <IconTile className="mx-4">
             <Send />
           </IconTile>
-          <div className="flex flex-1 flex-col gap-3 border-border border-l border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="border-border flex flex-1 flex-col gap-3 border-l border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-medium text-foreground leading-snug">
+              <h3 className="text-foreground leading-snug font-medium">
                 Let&apos;s work together!
               </h3>
               {/* The address is spelled out, not just linked through to
                   /contact — this is the page's one conversion action, so it
                   shouldn't cost a navigation. */}
-              <p className="mt-0.5 text-muted-foreground text-sm">
+              <p className="text-muted-foreground mt-0.5 text-sm">
                 I&apos;m open for freelance projects — email me at{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="rounded-sm font-medium text-foreground underline underline-offset-2 outline-none transition-colors hover:text-brand focus-visible:ring-2 focus-visible:ring-brand"
+                  className="text-foreground hover:text-brand focus-visible:ring-brand rounded-sm font-medium underline underline-offset-2 transition-colors outline-none focus-visible:ring-2"
                 >
                   {siteConfig.email}
                 </a>{" "}

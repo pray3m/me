@@ -23,7 +23,7 @@ const Marquee = ({
       role="presentation"
     >
       <div
-        className="flex w-max transform-gpu animate-marquee will-change-transform motion-reduce:animate-none hover:[animation-play-state:paused] data-[reverse=true]:[animation-direction:reverse]"
+        className="animate-marquee flex w-max transform-gpu will-change-transform hover:[animation-play-state:paused] data-[reverse=true]:[animation-direction:reverse] motion-reduce:animate-none"
         data-reverse={reverse ? "true" : undefined}
         style={
           {

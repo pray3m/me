@@ -12,11 +12,11 @@ const Introduction: FC = () => {
     <section className="space-y-4 bg-cover bg-no-repeat lg:space-y-5">
       <Greeting />
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted-foreground text-sm">
-        <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+      <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+        <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
           <Briefcase aria-hidden="true" className="size-4" />
           Full-Stack Engineer
-          <span className="font-normal text-muted-foreground">
+          <span className="text-muted-foreground font-normal">
             · {professionalYears}.5+ yrs
           </span>
         </span>
@@ -39,7 +39,7 @@ const Introduction: FC = () => {
         <Status />
       </div>
 
-      <p className="max-w-2xl text-pretty text-base text-foreground leading-7">
+      <p className="text-foreground max-w-2xl text-base leading-7 text-pretty">
         I craft responsive interfaces in React &amp; Next.js, robust backends
         with Node.js, NestJS, and PostgreSQL, and own the deployment and infra
         behind them — Docker, self-managed servers, and AI where it genuinely

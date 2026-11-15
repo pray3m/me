@@ -8,7 +8,7 @@ interface Props {
 
 const SectionHeading: FC<Props> = ({ title, icon }) => {
   return (
-    <div className="flex items-center gap-1 font-medium text-2xl text-foreground tracking-tight">
+    <div className="text-foreground flex items-center gap-1 text-2xl font-medium tracking-tight">
       {icon && <>{icon}</>}
       <h2>{title}</h2>
     </div>

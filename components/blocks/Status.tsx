@@ -9,7 +9,7 @@ const Status: FC = () => {
       href="https://pikeah.com"
       target="_blank"
       rel="noopener"
-      className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 py-1 pr-2.5 pl-2 text-sm transition-colors hover:border-foreground/20 hover:bg-muted"
+      className="group border-border bg-card/60 hover:border-foreground/20 hover:bg-muted inline-flex items-center gap-1.5 rounded-full border py-1 pr-2.5 pl-2 text-sm transition-colors"
     >
       <span
         className="inline-flex size-1.5 rounded-full bg-amber-500"
@@ -23,7 +23,7 @@ const Status: FC = () => {
         height={16}
         className="rounded-[4px]"
       />{" "}
-      <span className="font-medium text-foreground">Pikeah</span>
+      <span className="text-foreground font-medium">Pikeah</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )

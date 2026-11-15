@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 /**
  * Mints a fresh SPOTIFY_REFRESH_TOKEN.
  *
@@ -7,15 +7,16 @@
  * one-off. Run it when /api/now-playing starts answering 502 with
  * `invalid_grant` in the logs:
  *
- *   bun run spotify:token             # print the new token
- *   bun run spotify:token --write     # also rewrite SPOTIFY_REFRESH_TOKEN in .env.local
- *   bun run spotify:token --no-open   # don't launch a browser (e.g. over SSH)
+ *   pnpm spotify:token                # print the new token
+ *   pnpm spotify:token --write        # also rewrite SPOTIFY_REFRESH_TOKEN in .env.local
+ *   pnpm spotify:token --no-open      # don't launch a browser (e.g. over SSH)
  *
  * One-time setup: add the redirect URI below to the app's "Redirect URIs" in
  * the Spotify Developer Dashboard. It must be the literal loopback IP —
  * Spotify rejects `localhost`.
  *
- * Credentials come from .env.local, which bun loads automatically.
+ * Credentials come from .env.local, loaded by the script's
+ * `node --env-file-if-exists` flag.
  */
 
 import { spawn } from "node:child_process"

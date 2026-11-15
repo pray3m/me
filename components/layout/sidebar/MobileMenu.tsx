@@ -24,20 +24,20 @@ const MobileMenu: FC<MobileMenuProps> = ({ open, onOpenChange }) => {
       onOpenChange={onOpenChange}
       shouldScaleBackground={false}
     >
-      <DrawerContent className="max-h-[86dvh] rounded-b-none border-border/80 bg-background px-5 pt-0 pb-[calc(env(safe-area-inset-bottom)+0.9rem)] shadow-[0_-12px_35px_rgba(0,0,0,0.22)] sm:inset-x-4 sm:mx-auto sm:max-w-2xl sm:rounded-t-[34px] sm:rounded-b-none sm:border lg:hidden">
+      <DrawerContent className="border-border/80 bg-background max-h-[86dvh] rounded-b-none px-5 pt-0 pb-[calc(env(safe-area-inset-bottom)+0.9rem)] shadow-[0_-12px_35px_rgba(0,0,0,0.22)] sm:inset-x-4 sm:mx-auto sm:max-w-2xl sm:rounded-t-[34px] sm:rounded-b-none sm:border lg:hidden">
         <DrawerTitle className="sr-only">Mobile navigation menu</DrawerTitle>
         <Navigation excludedHrefs={[isHome ? "/dashboard" : "/"]} />
 
         <Breakline className="mt-3 mb-4" />
 
-        <div className="sticky bottom-0 -mx-5 border-border/60 border-t bg-background/95 px-5 pt-3 backdrop-blur supports-backdrop-filter:bg-background/80">
+        <div className="border-border/60 bg-background/95 supports-backdrop-filter:bg-background/80 sticky bottom-0 -mx-5 border-t px-5 pt-3 backdrop-blur">
           <div className="grid grid-cols-[auto_1fr] items-center gap-3">
             <div className="inline-flex h-13 w-13 items-center justify-center rounded-2xl">
               <ThemeToggleButton />
             </div>
             <Link
               href={isHome ? "/dashboard" : "/"}
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-2xl bg-secondary px-4 font-medium text-foreground transition-colors hover:bg-secondary/85"
+              className="bg-secondary text-foreground hover:bg-secondary/85 inline-flex h-13 items-center justify-center gap-2 rounded-2xl px-4 font-medium transition-colors"
               onClick={hideNavbar}
             >
               {isHome ? <LayoutGrid size={18} /> : <Home size={18} />}

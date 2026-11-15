@@ -6,14 +6,14 @@ Open Graph, and Twitter tags so they can't drift apart.
 
 ## Files
 
-| File | Exports | Role |
-| --- | --- | --- |
-| `config.ts` | `siteConfig`, `siteName`, `defaultSocialImage` | Edit this when reusing the module: URL, site name, default title/description, socials, twitter handle, and shared social card. `SITE_URL` env overrides the URL. |
-| `metadata.ts` | `rootMetadata`, `createMetadata()` | `rootMetadata` = the set-once layout metadata (metadataBase, title template, robots defaults). `createMetadata()` = per-page factory. |
-| `structured-data.ts` | `rootGraph()`, `breadcrumbSchema()` | JSON-LD builders. `rootGraph` = Person + WebSite. `breadcrumbSchema` = a BreadcrumbList. |
-| `json-ld.tsx` | `JsonLd` | Renders a `<script type="application/ld+json">`. The single place that uses `dangerouslySetInnerHTML`. |
-| `og.tsx` | `renderOgImage()`, `OG_SIZE`, `OG_CONTENT_TYPE` | Builds the branded Open Graph `ImageResponse` (loads the Geist font, inlines the avatar). Import directly (`@/lib/seo/og`), not via the barrel. |
-| `index.ts` | (barrel) | Import everything from `@/lib/seo`. |
+| File                 | Exports                                         | Role                                                                                                                                                             |
+| -------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `config.ts`          | `siteConfig`, `siteName`, `defaultSocialImage`  | Edit this when reusing the module: URL, site name, default title/description, socials, twitter handle, and shared social card. `SITE_URL` env overrides the URL. |
+| `metadata.ts`        | `rootMetadata`, `createMetadata()`              | `rootMetadata` = the set-once layout metadata (metadataBase, title template, robots defaults). `createMetadata()` = per-page factory.                            |
+| `structured-data.ts` | `rootGraph()`, `breadcrumbSchema()`             | JSON-LD builders. `rootGraph` = Person + WebSite. `breadcrumbSchema` = a BreadcrumbList.                                                                         |
+| `json-ld.tsx`        | `JsonLd`                                        | Renders a `<script type="application/ld+json">`. The single place that uses `dangerouslySetInnerHTML`.                                                           |
+| `og.tsx`             | `renderOgImage()`, `OG_SIZE`, `OG_CONTENT_TYPE` | Builds the branded Open Graph `ImageResponse` (loads the Geist font, inlines the avatar). Import directly (`@/lib/seo/og`), not via the barrel.                  |
+| `index.ts`           | (barrel)                                        | Import everything from `@/lib/seo`.                                                                                                                              |
 
 ## Usage
 
@@ -40,9 +40,9 @@ A static page — one call covers title, description, canonical, OG, and Twitter
 
 ```tsx
 export const metadata = createMetadata({
-  title: "About",          // <title> becomes "About · {name}" via the template
-  description: "...",      // unique per page
-  path: "/about",          // canonical + og:url, resolved against metadataBase
+  title: "About", // <title> becomes "About · {name}" via the template
+  description: "...", // unique per page
+  path: "/about", // canonical + og:url, resolved against metadataBase
 })
 ```
 
@@ -61,13 +61,14 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     socialImage: "route",
   })
 }
-
 // inside the component
-<JsonLd data={breadcrumbSchema([
-  { name: "Home", path: "/" },
-  { name: "Projects", path: "/projects" },
-  { name: project.title, path: `/projects/${slug}` },
-])} />
+;<JsonLd
+  data={breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: project.title, path: `/projects/${slug}` },
+  ])}
+/>
 ```
 
 ## `createMetadata` options

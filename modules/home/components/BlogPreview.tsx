@@ -12,13 +12,13 @@ const BlogPreview: FC = () => {
         <SectionHeading title="Latest Articles" icon={<Rss size={32} />} />
         <SectionSubHeading>
           <Link href="/blog">
-            <div className="group mt-1 flex cursor-pointer gap-1 text-muted-foreground text-sm transition-colors duration-150 ease-snappy hover:text-foreground">
+            <div className="group text-muted-foreground ease-snappy hover:text-foreground mt-1 flex cursor-pointer gap-1 text-sm transition-colors duration-150">
               <div className="flex">
                 View All <span className="ml-1 hidden sm:block"> Articles</span>
               </div>
               <ArrowRight
                 size={22}
-                className="transition-transform duration-150 ease-snappy group-hover:translate-x-1"
+                className="ease-snappy transition-transform duration-150 group-hover:translate-x-1"
               />
             </div>
           </Link>

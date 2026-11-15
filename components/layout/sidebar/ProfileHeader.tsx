@@ -24,12 +24,12 @@ const ProfileHeader: FC<ProfileHeaderProps> = ({
         width={imageSize}
         height={imageSize}
         rounded="rounded-2xl"
-        className="shadow-sm ring-1 ring-border lg:hover:scale-105"
+        className="ring-border shadow-sm ring-1 lg:hover:scale-105"
       />
       {variant === "compact" ? (
         <Link
           href="/"
-          className="font-semibold text-foreground text-xl leading-none tracking-wide"
+          className="text-foreground text-xl leading-none font-semibold tracking-wide"
           aria-label="pray3m — home"
         >
           pray3m
@@ -41,15 +41,15 @@ const ProfileHeader: FC<ProfileHeaderProps> = ({
             passHref
             className="inline-flex max-w-full items-center gap-1.5"
           >
-            <span className="truncate font-medium text-lg lg:text-xl">
+            <span className="truncate text-lg font-medium lg:text-xl">
               Prem Gautam
             </span>
             <BadgeCheck
               aria-hidden="true"
-              className="size-4 shrink-0 fill-sky-500 text-background"
+              className="text-background size-4 shrink-0 fill-sky-500"
             />
           </Link>
-          <p className="font-medium text-muted-foreground text-sm">@pray3m</p>
+          <p className="text-muted-foreground text-sm font-medium">@pray3m</p>
         </div>
       )}
     </div>

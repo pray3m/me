@@ -54,7 +54,7 @@ const StyleGuide = () => (
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {SURFACES.map((c) => (
           <div key={c} className="space-y-2">
-            <div className={cn("h-16 rounded-lg border border-border", c)} />
+            <div className={cn("border-border h-16 rounded-lg border", c)} />
             <code className="text-muted-foreground text-xs">{c}</code>
           </div>
         ))}
@@ -104,7 +104,7 @@ const StyleGuide = () => (
       <div className="flex flex-wrap gap-4">
         {RADII.map((r) => (
           <div key={r} className="space-y-2">
-            <div className={cn("size-16 border border-border bg-muted", r)} />
+            <div className={cn("border-border bg-muted size-16 border", r)} />
             <code className="text-muted-foreground text-xs">{r}</code>
           </div>
         ))}
@@ -117,7 +117,7 @@ const StyleGuide = () => (
           <div
             key={s}
             className={cn(
-              "flex h-20 items-center justify-center rounded-xl bg-card",
+              "bg-card flex h-20 items-center justify-center rounded-xl",
               s
             )}
           >

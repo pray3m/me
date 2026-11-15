@@ -17,7 +17,7 @@ interface NavigationProps {
 function SocialLinks({ list }: { list: MenuItemProps[] }) {
   return (
     <div>
-      <div className="mt-1 mb-2 ml-2 hidden text-muted-foreground text-sm lg:block">
+      <div className="text-muted-foreground mt-1 mb-2 ml-2 hidden text-sm lg:block">
         Let&apos;s Connect
       </div>
       <div className="flex items-center gap-2 px-1">
@@ -29,7 +29,7 @@ function SocialLinks({ list }: { list: MenuItemProps[] }) {
             rel="noopener"
             aria-label={item.title}
             title={item.title}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-brand focus-visible:ring-offset-background inline-flex size-9 items-center justify-center rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
             {item.icon}
           </Link>
@@ -63,7 +63,7 @@ const Navigation: FC<NavigationProps> = ({ excludedHrefs = [] }) => {
           isExternal={false}
           onClick={() => handleOpenCommandPalette()}
         >
-          <div className="relative inline-flex items-center rounded-full bg-green-200 px-2 py-0.5 font-medium text-green-800 text-xs">
+          <div className="relative inline-flex items-center rounded-full bg-green-200 px-2 py-0.5 text-xs font-medium text-green-800">
             <span>AI Powered</span>
           </div>
         </MenuItem>

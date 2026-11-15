@@ -19,7 +19,7 @@ const Image = (props: ImageProps) => {
       className={clsx(
         "overflow-hidden",
         rest.fill ? "relative size-full" : "",
-        isLoading ? "animate-pulse bg-muted" : "",
+        isLoading ? "bg-muted animate-pulse" : "",
         rounded
       )}
     >

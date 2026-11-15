@@ -19,17 +19,17 @@ reinvent their values inline.
 
 **Color** — oklch semantic tokens, one value per theme, auto-switched by `.dark`:
 
-| Token | Light | Dark | Use for |
-|---|---|---|---|
-| `background` / `foreground` | `oklch(1 0 0)` / `oklch(.145 0 0)` | `oklch(.145 0 0)` / `oklch(.985 0 0)` | page surface / primary text |
-| `card` · `popover` (`-foreground`) | `oklch(1 0 0)` | `oklch(.205 0 0)` | raised surfaces |
-| `primary` (`-foreground`) | `oklch(.205 0 0)` | `oklch(.922 0 0)` | high-emphasis buttons |
-| `secondary` · `accent` · `muted` | `oklch(.97 0 0)` | `oklch(.269 0 0)` | quiet fills |
-| `muted-foreground` | `oklch(.41 0 0)` | `oklch(.829 0 0)` | secondary text |
-| `border` · `input` | `oklch(.922 0 0)` | `oklch(1 0 0 / 10%)` | hairlines, fields |
-| `ring` | `oklch(.708 0 0)` | `oklch(.556 0 0)` | focus rings |
-| `brand` (`-foreground`) | `oklch(.58 .2 255)` | `oklch(.65 .19 255)` | **the one accent** — primary action, links, focus |
-| `destructive` | `oklch(.577 .245 27)` | `oklch(.704 .191 22)` | errors |
+| Token                              | Light                              | Dark                                  | Use for                                           |
+| ---------------------------------- | ---------------------------------- | ------------------------------------- | ------------------------------------------------- |
+| `background` / `foreground`        | `oklch(1 0 0)` / `oklch(.145 0 0)` | `oklch(.145 0 0)` / `oklch(.985 0 0)` | page surface / primary text                       |
+| `card` · `popover` (`-foreground`) | `oklch(1 0 0)`                     | `oklch(.205 0 0)`                     | raised surfaces                                   |
+| `primary` (`-foreground`)          | `oklch(.205 0 0)`                  | `oklch(.922 0 0)`                     | high-emphasis buttons                             |
+| `secondary` · `accent` · `muted`   | `oklch(.97 0 0)`                   | `oklch(.269 0 0)`                     | quiet fills                                       |
+| `muted-foreground`                 | `oklch(.41 0 0)`                   | `oklch(.829 0 0)`                     | secondary text                                    |
+| `border` · `input`                 | `oklch(.922 0 0)`                  | `oklch(1 0 0 / 10%)`                  | hairlines, fields                                 |
+| `ring`                             | `oklch(.708 0 0)`                  | `oklch(.556 0 0)`                     | focus rings                                       |
+| `brand` (`-foreground`)            | `oklch(.58 .2 255)`                | `oklch(.65 .19 255)`                  | **the one accent** — primary action, links, focus |
+| `destructive`                      | `oklch(.577 .245 27)`              | `oklch(.704 .191 22)`                 | errors                                            |
 
 **Radius** — base `--radius: 0.625rem` (10px), scaled `sm … 4xl`.
 **Type** — **Geist** (`--font-sans`) for everything; **Geist Mono** (`--font-mono`)
@@ -62,17 +62,17 @@ Four principles, in priority order:
 Surfaces and text use **semantic tokens only**. Each token carries both themes,
 so a `dark:` on a color is the signal you reached for a raw value you shouldn't.
 
-| Need | Class |
-|---|---|
-| Page surface / primary text | `bg-background` · `text-foreground` |
-| Raised surface (card, panel, popover) | `bg-card` / `bg-popover` · `*-foreground` |
-| Secondary text | `text-muted-foreground` |
-| Quiet fill / hover fill | `bg-muted` · `bg-secondary` · `bg-accent` |
-| Hairline / divider | `border-border` |
-| Input | `bg-input` · `border-input` |
-| Focus ring | `ring-brand` (2px ring + offset) |
-| **Accent** — the single most important action + state | `bg-brand` · `text-brand` |
-| Error | `text-destructive` · `bg-destructive` |
+| Need                                                  | Class                                     |
+| ----------------------------------------------------- | ----------------------------------------- |
+| Page surface / primary text                           | `bg-background` · `text-foreground`       |
+| Raised surface (card, panel, popover)                 | `bg-card` / `bg-popover` · `*-foreground` |
+| Secondary text                                        | `text-muted-foreground`                   |
+| Quiet fill / hover fill                               | `bg-muted` · `bg-secondary` · `bg-accent` |
+| Hairline / divider                                    | `border-border`                           |
+| Input                                                 | `bg-input` · `border-input`               |
+| Focus ring                                            | `ring-brand` (2px ring + offset)          |
+| **Accent** — the single most important action + state | `bg-brand` · `text-brand`                 |
+| Error                                                 | `text-destructive` · `bg-destructive`     |
 
 **Use the accent sparingly** (Geist principle): the primary CTA, links, focus
 rings, and the active nav state — not decoration. Everything else stays neutral.
@@ -99,21 +99,21 @@ correctly inherit `text-foreground`), and syntax-highlighting colors.
 **Roles — every piece of text is exactly one of these.** If a new element
 doesn't fit a role, it's the element that's wrong, not the scale.
 
-| Role | Classes | Size / line | Use for |
-|---|---|---|---|
-| Display | `text-2xl lg:text-3xl font-semibold tracking-tight` | 24–30 / 36 | the one page h1 (`Greeting`, `PageHeading`) |
-| Title | `SectionHeading` → `text-2xl font-medium tracking-tight` | 24 / 32 | section h2 |
-| Heading | `text-base font-medium leading-snug` | 16 / 22 | row, card, and callout titles (h3) |
-| Lead | `text-base leading-7` | 16 / 28 | the intro paragraph under the h1 — once per page |
-| Body | `text-body` (foreground) | 15 / 24 | descriptions, bullet lists, section intros |
-| Meta | `text-sm text-muted-foreground` | 14 / 20 | roles, dates, locations, subtitles, secondary links |
-| Label | `text-sm` (foreground) · `font-medium` for actions | 14 / 20 | row labels, buttons, "Read case study", "Show more" |
-| Tag | `Tag` → `font-mono text-xs text-muted-foreground` | 12 / 16 | stack names, short chips |
-| Eyebrow | `text-xs font-medium uppercase tracking-[0.18em] text-brand` | 12 / 16 | the role line above the h1 only |
+| Role    | Classes                                                      | Size / line | Use for                                             |
+| ------- | ------------------------------------------------------------ | ----------- | --------------------------------------------------- |
+| Display | `text-2xl lg:text-3xl font-semibold tracking-tight`          | 24–30 / 36  | the one page h1 (`Greeting`, `PageHeading`)         |
+| Title   | `SectionHeading` → `text-2xl font-medium tracking-tight`     | 24 / 32     | section h2                                          |
+| Heading | `text-base font-medium leading-snug`                         | 16 / 22     | row, card, and callout titles (h3)                  |
+| Lead    | `text-base leading-7`                                        | 16 / 28     | the intro paragraph under the h1 — once per page    |
+| Body    | `text-body` (foreground)                                     | 15 / 24     | descriptions, bullet lists, section intros          |
+| Meta    | `text-sm text-muted-foreground`                              | 14 / 20     | roles, dates, locations, subtitles, secondary links |
+| Label   | `text-sm` (foreground) · `font-medium` for actions           | 14 / 20     | row labels, buttons, "Read case study", "Show more" |
+| Tag     | `Tag` → `font-mono text-xs text-muted-foreground`            | 12 / 16     | stack names, short chips                            |
+| Eyebrow | `text-xs font-medium uppercase tracking-[0.18em] text-brand` | 12 / 16     | the role line above the h1 only                     |
 
 Rules that keep it from drifting:
 
-- **Body text is foreground, not muted.** Muted is for *meta* — metadata about
+- **Body text is foreground, not muted.** Muted is for _meta_ — metadata about
   the content, never the content itself.
 - **No arbitrary sizes** (`text-[15px]`, `text-[10px]`…). 15px is `text-body`;
   anything else maps to the nearest step (`10–13px → text-xs`,
@@ -142,7 +142,7 @@ Rules that keep it from drifting:
   - row padding `p-4` (`py-3.5` for single-line collapsible rows);
   - expandable rows use the Base UI `Collapsible`; lists longer than four rows
     end in a centred "Show more" trigger in its own `border-t` footer.
-- **Grids:** only where the image *is* the content (the `/projects` card grid):
+- **Grids:** only where the image _is_ the content (the `/projects` card grid):
   `grid gap-5 sm:grid-cols-2`.
 - **Breakpoints:** Tailwind defaults; `lg` (1024px) is the desktop/sidebar pivot.
 
@@ -169,14 +169,14 @@ Prefer **hairline + soft shadow** over heavy borders.
 
 Radius is consistent **per element type** — hold this line.
 
-| Element | Radius |
-|---|---|
-| Cards, panels, callouts | `rounded-xl` |
-| Command palette / large surfaces | `rounded-2xl` |
-| Buttons, inputs, list items | `rounded-lg` |
-| Badges, pills, `Tag`, status dots | `rounded-full` |
-| `IconTile`, logo tiles | `rounded-md` |
-| Inline code, tiny chips | `rounded-sm` / `rounded-md` |
+| Element                           | Radius                      |
+| --------------------------------- | --------------------------- |
+| Cards, panels, callouts           | `rounded-xl`                |
+| Command palette / large surfaces  | `rounded-2xl`               |
+| Buttons, inputs, list items       | `rounded-lg`                |
+| Badges, pills, `Tag`, status dots | `rounded-full`              |
+| `IconTile`, logo tiles            | `rounded-md`                |
+| Inline code, tiny chips           | `rounded-sm` / `rounded-md` |
 
 ---
 

@@ -25,7 +25,7 @@ const Contributions = async () => {
           target="_blank"
           rel="noopener"
           passHref
-          className="font-mono text-muted-foreground text-sm hover:text-foreground"
+          className="text-muted-foreground hover:text-foreground font-mono text-sm"
         >
           @pray3m
         </Link>

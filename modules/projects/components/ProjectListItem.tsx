@@ -36,19 +36,19 @@ const ProjectListItem: FC<Props> = ({
   return (
     <li className="border-border border-b last:border-b-0">
       <Collapsible defaultOpen={defaultOpen} className="group/project">
-        <div className="relative flex items-center transition-colors hover:bg-accent/60">
+        <div className="hover:bg-accent/60 relative flex items-center transition-colors">
           <IconTile className="mx-4">{title.charAt(0).toUpperCase()}</IconTile>
 
-          <div className="flex min-w-0 flex-1 items-center gap-3 border-border border-l border-dashed py-3.5 pr-4 pl-4">
+          <div className="border-border flex min-w-0 flex-1 items-center gap-3 border-l border-dashed py-3.5 pr-4 pl-4">
             <div className="min-w-0 flex-1">
-              <h3 className="font-medium text-foreground leading-snug">
+              <h3 className="text-foreground leading-snug font-medium">
                 <CollapsibleTrigger className="text-left outline-none focus-visible:underline">
                   <span aria-hidden="true" className="absolute inset-0" />
                   {title}
                 </CollapsibleTrigger>
               </h3>
               {meta && (
-                <p className="mt-0.5 truncate text-muted-foreground text-sm">
+                <p className="text-muted-foreground mt-0.5 truncate text-sm">
                   {meta}
                 </p>
               )}
@@ -64,7 +64,7 @@ const ProjectListItem: FC<Props> = ({
                       target="_blank"
                       rel="noopener"
                       aria-label={`Open ${title}`}
-                      className="relative flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors after:absolute after:-inset-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand"
+                      className="text-muted-foreground hover:text-foreground focus-visible:ring-brand relative flex size-6 shrink-0 items-center justify-center rounded-sm transition-colors outline-none after:absolute after:-inset-2 focus-visible:ring-2"
                     />
                   }
                 >
@@ -76,7 +76,7 @@ const ProjectListItem: FC<Props> = ({
             <ChevronDown
               aria-hidden="true"
               size={16}
-              className="shrink-0 text-muted-foreground transition-transform duration-200 group-data-open/project:rotate-180"
+              className="text-muted-foreground shrink-0 transition-transform duration-200 group-data-open/project:rotate-180"
             />
           </div>
         </div>
@@ -85,11 +85,11 @@ const ProjectListItem: FC<Props> = ({
           hiddenUntilFound
           className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
         >
-          <div className="space-y-4 border-border border-t border-dashed p-4 text-body">
+          <div className="border-border text-body space-y-4 border-t border-dashed p-4">
             <p>{description}</p>
 
             {highlights && highlights.length > 0 && (
-              <ul className="list-disc space-y-1 pl-5 marker:text-muted-foreground">
+              <ul className="marker:text-muted-foreground list-disc space-y-1 pl-5">
                 {highlights.slice(0, 3).map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
@@ -106,7 +106,7 @@ const ProjectListItem: FC<Props> = ({
 
             <Link
               href={`/projects/${slug}`}
-              className="group/link inline-flex items-center gap-1 font-medium text-brand text-sm outline-none transition-colors hover:text-brand-hover focus-visible:underline"
+              className="group/link text-brand hover:text-brand-hover inline-flex items-center gap-1 text-sm font-medium transition-colors outline-none focus-visible:underline"
             >
               Read case study
               <ArrowRight

@@ -15,10 +15,10 @@ const QueryNotFound = ({
 }: Props) => {
   return (
     <div className="flex flex-col items-center space-y-5 pt-5 pb-10">
-      <div className="space-y-2 text-center text-muted-foreground">
+      <div className="text-muted-foreground space-y-2 text-center">
         <p>
           No result found about
-          <span className="mr-2 ml-1 text-muted-foreground italic">
+          <span className="text-muted-foreground mr-2 ml-1 italic">
             `{queryDebounce}`
           </span>
           in this website.
@@ -30,13 +30,13 @@ const QueryNotFound = ({
       <div className="flex w-full flex-col justify-center gap-3 lg:flex-row">
         <Button
           onClick={handleAskAiAssistant}
-          className="!bg-green-600 justify-center"
+          className="justify-center !bg-green-600"
         >
           <AiIcon size={20} /> Ask AI Assistant
         </Button>
         <Button
           onClick={handleFindGoogle}
-          className="!bg-indigo-600 justify-center"
+          className="justify-center !bg-indigo-600"
         >
           <GoogleIcon size={20} />
           Find in Google

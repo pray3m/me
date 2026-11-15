@@ -23,9 +23,9 @@ const CareerList = () => {
             passHref
             target="_blank"
             rel="noopener"
-            className="group flex items-center gap-2 text-muted-foreground transition-colors duration-150 ease-snappy hover:text-foreground"
+            className="group text-muted-foreground ease-snappy hover:text-foreground flex items-center gap-2 transition-colors duration-150"
           >
-            <LuDownload className="transition-transform duration-150 ease-snappy group-hover:-translate-x-0.5" />{" "}
+            <LuDownload className="ease-snappy transition-transform duration-150 group-hover:-translate-x-0.5" />{" "}
             <span>Download Resume</span>
           </Link>
         </SectionSubHeading>

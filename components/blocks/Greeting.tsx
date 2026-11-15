@@ -8,10 +8,10 @@ const Greeting: FC = () => {
   const now = useClock()
 
   return (
-    <h1 className="font-semibold text-2xl tracking-tight lg:text-3xl">
-      <span className="mb-1 block font-handwriting font-medium text-[26px] text-foreground/80 tracking-normal lg:text-[30px]">
+    <h1 className="text-2xl font-semibold tracking-tight lg:text-3xl">
+      <span className="font-handwriting text-foreground/80 mb-1 block text-[26px] font-medium tracking-normal lg:text-[30px]">
         {now ? (
-          <span className="fade-in-0 slide-in-from-bottom-1 inline-block duration-500 motion-safe:animate-in">
+          <span className="fade-in-0 slide-in-from-bottom-1 motion-safe:animate-in inline-block duration-500">
             {timeOfDayGreeting(now)},
           </span>
         ) : (
@@ -22,7 +22,7 @@ const Greeting: FC = () => {
         I&apos;m Prem Gautam.{" "}
         <span
           aria-hidden="true"
-          className="inline-block origin-[70%_70%] animate-waving-hand"
+          className="animate-waving-hand inline-block origin-[70%_70%]"
         >
           👋
         </span>

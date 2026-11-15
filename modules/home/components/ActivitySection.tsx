@@ -13,7 +13,7 @@ const ActivitySection: FC = () => {
         <SectionHeading title="Activity" />
         <Link
           href="/dashboard"
-          className="group inline-flex items-center gap-1 font-medium text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group text-muted-foreground hover:text-foreground focus-visible:ring-brand focus-visible:ring-offset-background inline-flex items-center gap-1 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           <span>
             <span className="hidden sm:inline">Full </span>dashboard

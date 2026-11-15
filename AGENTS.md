@@ -10,20 +10,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project
 
-Personal portfolio site `premgautam.com` — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4. Package manager is **bun** (Node 24). No test runner is configured.
+Personal portfolio site `premgautam.com` — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4. Package manager is **pnpm** (version pinned in `packageManager`; use the official standalone pnpm, not corepack) on Node 24. No test runner is configured.
 
 ## Commands
 
 ```bash
-bun dev           # next dev --turbo
-bun run build         # next build
-bun start         # serve production build
+pnpm dev           # next dev --turbo
+pnpm build         # next build
+pnpm start         # serve production build
 
-bun lint          # biome check .            (lint + format check)
-bun lint:fix      # biome check --write .     (autofix + format)
-bun lint:strict   # biome ci .                (CI mode, used in .github/workflows/lint.yml)
-bun format        # biome format --write .
-bun typecheck     # tsc --noEmit --incremental false
+pnpm lint          # biome check .            (lint + format check)
+pnpm lint:fix      # biome check --write .     (autofix + format)
+pnpm lint:strict   # biome ci .                (CI mode, used in .github/workflows/lint.yml)
+pnpm format        # biome format --write .
+pnpm typecheck     # tsc --noEmit --incremental false
 ```
 
 Tooling is **Biome**, not ESLint/Prettier. Husky `pre-commit` runs `lint-staged` (biome on staged files); `commit-msg` runs commitlint (Conventional Commits + a custom `vercel` type). Match Biome's enforced style: no semicolons, double quotes, 2-space indent, 80-col width, es5 trailing commas. `noExcessiveCognitiveComplexity` is an **error**, and Tailwind classes inside `cn`/`cva`/`cx`/`clsx`/`twMerge` must be sorted (autofix with `pnpm lint:fix`).
@@ -63,9 +63,10 @@ Analytics is Umami (script in [app/layout.tsx](app/layout.tsx)).
 Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_KEY`, `GITHUB_READ_USER_TOKEN`, `OPENAI_API_KEY`. The `/api/chat` function has raised memory/duration in [vercel.json](vercel.json).
 
 ## Commit messages
+
 - **Conventional Commits** (enforced by commitlint; custom `vercel` type also allowed) with a **slightly creative twist (dont be overly robotic)** — the subject line should be informative but have personality, not robotic.
 - Subject: lowercase `type(scope): summary`, imperative mood, no trailing period.
-- Add a short body only when the *why* isn't obvious from the subject.
+- Add a short body only when the _why_ isn't obvious from the subject.
 - **Never** add Claude as a co-author or include any `Co-Authored-By`/"Generated with" trailer.
 - Unless told otherwise, commit everything currently staged in a single commit; don't stage extra files yourself.
 

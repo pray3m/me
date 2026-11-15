@@ -29,13 +29,13 @@ const ProjectsSection = () => {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-start gap-1">
           <SectionHeading title="Projects" />
-          <sup className="top-0 font-medium text-muted-foreground text-sm">
+          <sup className="text-muted-foreground top-0 text-sm font-medium">
             ({projects.length})
           </sup>
         </div>
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-1 font-medium text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group text-muted-foreground hover:text-foreground focus-visible:ring-brand focus-visible:ring-offset-background inline-flex items-center gap-1 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           <span>
             View all <span className="hidden sm:inline">projects</span>
@@ -47,7 +47,7 @@ const ProjectsSection = () => {
         </Link>
       </div>
 
-      <Collapsible className="group/more overflow-hidden rounded-xl border border-border">
+      <Collapsible className="group/more border-border overflow-hidden rounded-xl border">
         <ul>
           {initial.map((project, index) => (
             <ProjectListItem
@@ -71,8 +71,8 @@ const ProjectsSection = () => {
               </ul>
             </CollapsibleContent>
 
-            <div className="flex justify-center border-border border-t py-3">
-              <CollapsibleTrigger className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-secondary pr-2.5 pl-3 font-medium text-secondary-foreground text-sm shadow-[inset_0_0_1px] shadow-foreground/20 outline-none transition-colors hover:bg-secondary/80 focus-visible:ring-2 focus-visible:ring-brand active:scale-[0.98]">
+            <div className="border-border flex justify-center border-t py-3">
+              <CollapsibleTrigger className="bg-secondary text-secondary-foreground shadow-foreground/20 hover:bg-secondary/80 focus-visible:ring-brand inline-flex h-8 items-center gap-1.5 rounded-lg pr-2.5 pl-3 text-sm font-medium shadow-[inset_0_0_1px] transition-colors outline-none focus-visible:ring-2 active:scale-[0.98]">
                 <span className="group-data-open/more:hidden">Show more</span>
                 <span className="hidden group-data-open/more:inline">
                   Show less

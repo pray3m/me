@@ -15,7 +15,7 @@
 - External calls use `fetch` / `resilientFetch`; `axios`, `moment`,
   `supercons`, Headless UI, and Emotion have already been removed.
 - Image config already enables AVIF and WebP in `next.config.mjs`.
-- Bundle analysis is available with `bun analyze`.
+- Bundle analysis is available with `pnpm analyze`.
 
 ## Recently Completed
 
@@ -34,12 +34,14 @@
 Current gap: `/api/chat` still reads raw JSON and has no rate limit.
 
 Do:
+
 - Add Zod schemas for route inputs.
 - Add shared response helpers for success and error envelopes.
 - Rate-limit `/api/chat` by IP or session.
 - Return clear validation errors instead of generic failures.
 
 Why:
+
 - This turns the AI endpoint from a demo route into a safer production-style
   route.
 
@@ -49,6 +51,7 @@ Current gap: the command-palette assistant has a better prompt, but no retrieval
 or streaming yet.
 
 Do:
+
 - Move to streaming responses.
 - Add a tiny public-context retrieval layer over `data/projects.ts`,
   `common/constant/careers.ts`, `common/constant/credentials.ts`, and sanitized
@@ -57,6 +60,7 @@ Do:
   explicitly sanitized into repo content.
 
 Why:
+
 - The assistant should answer accurately about the portfolio without leaking
   private career notes.
 
@@ -65,12 +69,14 @@ Why:
 Current gap: GitHub, WakaTime, and now-playing widgets still fetch client-side.
 
 Do:
+
 - Move dashboard data loading toward Server Components where practical.
 - Use `Suspense`, route `loading.tsx`, and segment `error.tsx`.
 - Keep client components only where animation or live interactivity requires
   them.
 
 Why:
+
 - This improves perceived performance and demonstrates modern App Router data
   patterns.
 
@@ -79,12 +85,14 @@ Why:
 Current gap: Biome runs in CI, but there is no test runner.
 
 Do:
+
 - Add Vitest for service/date/SEO/content helpers.
 - Add one Playwright smoke test: homepage loads, project card opens, command
   palette opens.
 - Keep CI fast: lint, typecheck, unit tests, one smoke test.
 
 Why:
+
 - The site is now content-driven enough that regressions are easy to catch with
   a small test suite.
 
@@ -93,6 +101,7 @@ Why:
 Current gap: the blog route is intentionally empty.
 
 Do:
+
 - Add MDX or a typed local-content pipeline.
 - Start with posts already supported by the knowledge base:
   Pikeah release/reliability lessons, Netra Guardian system design, and the
@@ -100,6 +109,7 @@ Do:
 - Add RSS and include posts in the sitemap.
 
 Why:
+
 - Writing turns private learning logs into public proof of engineering judgment.
 
 ## Maintenance Notes

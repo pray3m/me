@@ -31,11 +31,11 @@ const CareerCard: FC<CareerProps> = ({
 
       <div className="space-y-1">
         <h3 className="font-medium">{position}</h3>
-        <div className="space-y-2 text-muted-foreground text-sm">
+        <div className="text-muted-foreground space-y-2 text-sm">
           <div className="flex items-center gap-1 md:gap-2">
             {link ? (
               <Link href={link} target="_blank" rel="noopener">
-                <span className="cursor-pointer underline hover:text-foreground">
+                <span className="hover:text-foreground cursor-pointer underline">
                   {company}
                 </span>
               </Link>

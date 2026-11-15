@@ -32,7 +32,7 @@ const Contact: FC = () => {
     <section className="space-y-5">
       <p className="leading-loose">
         The fastest way to reach me is email — I usually reply{" "}
-        <strong className="font-medium text-foreground">within 24 hours</strong>
+        <strong className="text-foreground font-medium">within 24 hours</strong>
         . Currently open to freelance projects and full-time roles.
       </p>
       <p className="text-muted-foreground leading-loose">

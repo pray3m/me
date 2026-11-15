@@ -21,7 +21,7 @@ export default function ErrorBoundary({
   return (
     <Container>
       <div className="flex max-w-md flex-col items-start gap-4">
-        <h1 className="font-semibold text-2xl">Something went wrong</h1>
+        <h1 className="text-2xl font-semibold">Something went wrong</h1>
         <p className="text-muted-foreground">
           An unexpected error occurred while rendering this page. You can try
           again — if it keeps happening, it's on me, not you.

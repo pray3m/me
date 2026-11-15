@@ -6,7 +6,7 @@ interface Props {
 
 const SectionSubHeading: FC<Props> = ({ children }) => {
   return (
-    <div className="flex flex-col justify-between gap-2 text-muted-foreground lg:flex-row lg:items-center">
+    <div className="text-muted-foreground flex flex-col justify-between gap-2 lg:flex-row lg:items-center">
       {children}
     </div>
   )

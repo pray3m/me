@@ -19,7 +19,7 @@ const BlogCard: FC<BlogItemProps> = ({
 
   return (
     <Link href={`blog/${slug}`}>
-      <Card className="flex cursor-pointer flex-col gap-6 border border-border active:scale-[0.98] active:duration-100 sm:flex-row sm:p-5 lg:hover:scale-[102%]">
+      <Card className="border-border flex cursor-pointer flex-col gap-6 border active:scale-[0.98] active:duration-100 sm:flex-row sm:p-5 lg:hover:scale-[102%]">
         <div className="w-full sm:w-40 sm:shrink-0">
           <Image
             src={image}
@@ -31,7 +31,7 @@ const BlogCard: FC<BlogItemProps> = ({
           />
         </div>
         <div className="mb-5 flex w-full grow flex-col space-y-2 px-5 sm:mb-0 sm:w-4/5 sm:p-0">
-          <h3 className="font-medium text-muted-foreground md:text-lg lg:hover:text-brand">
+          <h3 className="text-muted-foreground lg:hover:text-brand font-medium md:text-lg">
             {title}
           </h3>
           <div className="flex gap-5">
@@ -45,7 +45,7 @@ const BlogCard: FC<BlogItemProps> = ({
               <span className="text-xs">views</span>
             </div>
           </div>
-          <p className="hidden text-muted-foreground text-sm leading-relaxed sm:block">
+          <p className="text-muted-foreground hidden text-sm leading-relaxed sm:block">
             {trimmedContent}
           </p>
         </div>

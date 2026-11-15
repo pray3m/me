@@ -23,7 +23,7 @@ const ExperienceCompany: FC<CompanyProps> = ({
       href={link}
       target="_blank"
       rel="noopener"
-      className="outline-none transition-colors hover:text-brand focus-visible:underline"
+      className="hover:text-brand transition-colors outline-none focus-visible:underline"
     >
       {company}
     </a>
@@ -44,7 +44,7 @@ const ExperienceCompany: FC<CompanyProps> = ({
           )}
         </IconTile>
 
-        <h3 className="font-semibold text-foreground text-lg leading-snug">
+        <h3 className="text-foreground text-lg leading-snug font-semibold">
           {name}
         </h3>
 

@@ -9,7 +9,7 @@ const BLOG_DATA: BlogItemProps[] = []
 const BlogList: FC = () => {
   if (BLOG_DATA.length === 0) {
     return (
-      <div className="rounded-xl border border-neutral-300 border-dashed py-16 text-center text-muted-foreground dark:border-neutral-800">
+      <div className="text-muted-foreground rounded-xl border border-dashed border-neutral-300 py-16 text-center dark:border-neutral-800">
         <p className="font-medium">No posts yet — writing soon.</p>
         <p className="mt-1 text-sm">
           In the meantime, my work lives on{" "}
@@ -17,7 +17,7 @@ const BlogList: FC = () => {
             href="https://github.com/pray3m"
             target="_blank"
             rel="noopener"
-            className="underline hover:text-foreground"
+            className="hover:text-foreground underline"
           >
             GitHub
           </a>

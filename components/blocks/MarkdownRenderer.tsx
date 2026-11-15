@@ -19,11 +19,11 @@ const MarkdownRenderer = ({ children }: MarkdownRendererProps) => {
         ),
         p: (props) => <p {...props} />,
         h2: (props) => (
-          <h2 className="font-medium text-foreground text-xl" {...props} />
+          <h2 className="text-foreground text-xl font-medium" {...props} />
         ),
         h3: (props) => (
           <h3
-            className="pt-4 font-medium text-foreground text-lg leading-snug"
+            className="text-foreground pt-4 text-lg leading-snug font-medium"
             {...props}
           />
         ),

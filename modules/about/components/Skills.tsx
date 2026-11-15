@@ -14,23 +14,23 @@ function SkillBadge({ skill }: { skill: Stack }) {
 
 const Skills = () => {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border">
+    <div className="border-border relative overflow-hidden rounded-xl border">
       {/* One continuous dashed rule between the label and badge columns. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-48 border-border border-r border-dashed max-sm:hidden"
+        className="border-border pointer-events-none absolute inset-y-0 left-48 border-r border-dashed max-sm:hidden"
       />
       {STACK_GROUPS.map((group, index) => {
         const id = `stack-${group.category.toLowerCase().replace(/\W+/g, "-")}`
         return (
           <div
             key={group.category}
-            className="grid items-start gap-y-2 border-border border-b py-4 last:border-b-0 sm:grid-cols-[12rem_1fr]"
+            className="border-border grid items-start gap-y-2 border-b py-4 last:border-b-0 sm:grid-cols-[12rem_1fr]"
           >
             <h3 id={id} className="pl-4 text-sm/6">
               <span
                 aria-hidden="true"
-                className="mr-1.5 select-none font-mono text-muted-foreground"
+                className="text-muted-foreground mr-1.5 font-mono select-none"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

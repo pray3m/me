@@ -11,7 +11,7 @@ type Props = Project & {
 
 function StackLabel({ stack }: { stack: string }) {
   return (
-    <span className="rounded-full bg-muted px-3 py-1 font-medium text-muted-foreground text-xs">
+    <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-xs font-medium">
       {stack}
     </span>
   )
@@ -26,7 +26,7 @@ function StackIconBadge({ stack }: { stack: string }) {
   return (
     <span
       title={stack}
-      className="inline-flex size-7 items-center justify-center rounded-full bg-muted"
+      className="bg-muted inline-flex size-7 items-center justify-center rounded-full"
     >
       <Icon aria-hidden="true" className={cn("size-5", entry.className)} />
       <span className="sr-only">{stack}</span>
@@ -44,7 +44,7 @@ const ProjectCard: FC<Props> = ({
 }) => {
   return (
     <Link href={`/projects/${slug}`}>
-      <Card className="cursor-pointer border border-border active:scale-[0.98] active:duration-100 lg:hover:scale-[102%]">
+      <Card className="border-border cursor-pointer border active:scale-[0.98] active:duration-100 lg:hover:scale-[102%]">
         <div className="relative aspect-video w-full overflow-hidden rounded-t-xl">
           <Image
             src={image}
@@ -57,7 +57,7 @@ const ProjectCard: FC<Props> = ({
         </div>
         <div className="space-y-2 p-5">
           <div className="flex justify-between">
-            <h3 className="font-medium text-foreground text-lg">{title}</h3>
+            <h3 className="text-foreground text-lg font-medium">{title}</h3>
           </div>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {description}

@@ -79,10 +79,10 @@ const NowPlayingCard = () => {
               className="flex flex-col border-none bg-transparent p-0 pt-0.5 text-left hover:cursor-pointer hover:underline"
               onClick={() => handleOpenSongUrl(data?.songUrl)}
             >
-              <div className="font-medium text-sm">{trimmedSongTitle}</div>
+              <div className="text-sm font-medium">{trimmedSongTitle}</div>
               <div className="flex items-center gap-2">
                 <AnimatedBars />
-                <span className="pt-1 text-neutral-900 text-sm">
+                <span className="pt-1 text-sm text-neutral-900">
                   {trimmedSongArtist}
                 </span>
               </div>

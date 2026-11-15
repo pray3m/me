@@ -31,12 +31,12 @@ const Credentials: FC = () => {
             rel="noopener"
             className="group"
           >
-            <Card className="h-full space-y-2 border border-border px-6 py-4 active:scale-[0.98] active:duration-100 lg:hover:scale-[102%]">
+            <Card className="border-border h-full space-y-2 border px-6 py-4 active:scale-[0.98] active:duration-100 lg:hover:scale-[102%]">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-medium">{credential.title}</h3>
-                <LuArrowUpRight className="shrink-0 text-muted-foreground transition-colors duration-150 ease-snappy group-hover:text-foreground" />
+                <LuArrowUpRight className="text-muted-foreground ease-snappy group-hover:text-foreground shrink-0 transition-colors duration-150" />
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground text-sm">
+              <div className="text-muted-foreground flex items-center gap-2 text-sm">
                 <span>{credential.issuer}</span>
                 <span className="text-muted-foreground">•</span>
                 <span>{credential.year}</span>

@@ -80,8 +80,8 @@ const CodingActiveList: FC<CodingActiveListProps> = ({ data }) => {
             "relative flex flex-1 flex-col gap-2 rounded-lg p-[2px]"
           )}
         >
-          <div className="h-full w-full rounded-lg bg-card p-2 text-card-foreground">
-            <p className="absolute -top-3 left-3 bg-card px-2 text-card-foreground">
+          <div className="bg-card text-card-foreground h-full w-full rounded-lg p-2">
+            <p className="bg-card text-card-foreground absolute -top-3 left-3 px-2">
               {item?.title}
             </p>
 

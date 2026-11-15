@@ -16,25 +16,25 @@ const CodingActiveSummary = async () => {
   const languages = stats?.languages ?? []
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
+    <div className="border-border overflow-hidden rounded-xl border">
       <div className="flex items-center">
         <IconTile className="mx-4">
           <WakatimeIcon />
         </IconTile>
 
-        <div className="flex min-w-0 flex-1 items-center gap-3 border-border border-l border-dashed py-3.5 pr-4 pl-4">
+        <div className="border-border flex min-w-0 flex-1 items-center gap-3 border-l border-dashed py-3.5 pr-4 pl-4">
           <div className="min-w-0 flex-1">
-            <h3 className="font-medium text-foreground leading-snug">
+            <h3 className="text-foreground leading-snug font-medium">
               Coding time
             </h3>
-            <p className="mt-0.5 text-muted-foreground text-sm">{headline}</p>
+            <p className="text-muted-foreground mt-0.5 text-sm">{headline}</p>
           </div>
 
           <a
             href="https://wakatime.com/@pray3m"
             target="_blank"
             rel="noopener"
-            className="shrink-0 font-mono text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:underline"
+            className="text-muted-foreground hover:text-foreground shrink-0 font-mono text-sm transition-colors outline-none focus-visible:underline"
           >
             @pray3m
           </a>
@@ -42,7 +42,7 @@ const CodingActiveSummary = async () => {
       </div>
 
       {languages.length > 0 && (
-        <ul className="space-y-2 border-border border-t border-dashed p-4 text-body">
+        <ul className="border-border text-body space-y-2 border-t border-dashed p-4">
           {languages.map((language) => (
             <li key={language.name}>
               <Progress

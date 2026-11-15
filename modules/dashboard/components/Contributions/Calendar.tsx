@@ -67,10 +67,10 @@ const Calendar: FC<CalendarProps> = ({ data }) => {
           the most recent weeks are the ones you see — no effect, no flash. */}
       <div
         dir="rtl"
-        className="relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden"
       >
         <div dir="ltr" className="flex w-max flex-col">
-          <ul className="flex justify-start gap-[3px] text-muted-foreground text-xs">
+          <ul className="text-muted-foreground flex justify-start gap-[3px] text-xs">
             {months.map((month) => (
               <li
                 key={month.firstDay}
@@ -105,7 +105,7 @@ const Calendar: FC<CalendarProps> = ({ data }) => {
                           transition: { delay: getRandomDelayAnimate },
                         },
                       }}
-                      className="my-[2px] block h-[12px] w-[12px] rounded-xs bg-muted"
+                      className="bg-muted my-[2px] block h-[12px] w-[12px] rounded-xs"
                       style={backgroundColor ? { backgroundColor } : undefined}
                       onMouseEnter={() =>
                         setSelectContribution({
@@ -129,7 +129,7 @@ const Calendar: FC<CalendarProps> = ({ data }) => {
         <div className="flex items-center gap-2 text-sm">
           <span className="text-muted-foreground">Less</span>
           <ul className="flex gap-1">
-            <m.li className="h-[10px] w-[10px] rounded-xs bg-muted" />
+            <m.li className="bg-muted h-[10px] w-[10px] rounded-xs" />
             {contributionColors.map((item, index) => (
               <m.li
                 key={item}
@@ -153,7 +153,7 @@ const Calendar: FC<CalendarProps> = ({ data }) => {
         <div
           className={clsx(
             `${selectContribution?.date ? "opacity-100" : "opacity-0"}`,
-            "rounded-sm bg-muted px-2 text-sm"
+            "bg-muted rounded-sm px-2 text-sm"
           )}
         >
           {selectContribution?.count} contributions on{" "}

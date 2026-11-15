@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -37,11 +37,8 @@
         "noVoid": "off"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "functions": ["cn", "cva", "cx", "clsx", "twMerge"]
-          }
+        "useTailwindSortedClasses": {
+          "level": "error"
         }
       },
       "a11y": {
@@ -70,7 +67,8 @@
           "complexity": { "noExcessiveCognitiveComplexity": "off" },
           "a11y": { "noLabelWithoutControl": "off" },
           "security": { "noDangerouslySetInnerHtml": "off" },
-          "suspicious": { "noDocumentCookie": "off" }
+          "suspicious": { "noDocumentCookie": "off" },
+          "correctness": { "noComponentHookFactories": "off" }
         }
       }
     }
@@ -111,5 +109,9 @@
         "useSortedProperties": "on"
       }
     }
+  },
+  "tailwind": {
+    "mergeFunctions": ["cn", "cx", "clsx", "twMerge"],
+    "variantFunctions": ["cva"]
   }
 }

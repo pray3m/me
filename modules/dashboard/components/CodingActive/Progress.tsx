@@ -23,7 +23,7 @@ const Progress: FC<ProgressProps> = ({ data, className }) => {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="w-24">{name}</div>
-      <div className="relative flex h-3 flex-1 justify-center rounded-full bg-muted">
+      <div className="bg-muted relative flex h-3 flex-1 justify-center rounded-full">
         <m.span
           initial="initial"
           animate="animate"
@@ -36,7 +36,7 @@ const Progress: FC<ProgressProps> = ({ data, className }) => {
           &ensp;
         </m.span>
       </div>
-      <div className="w-8 text-right text-muted-foreground">
+      <div className="text-muted-foreground w-8 text-right">
         {percent.toFixed(0)}%
       </div>
     </div>

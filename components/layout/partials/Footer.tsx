@@ -17,14 +17,14 @@ const Footer: FC = () => {
   const socials = SOCIAL_MEDIA.filter((item) => item.isShow)
 
   return (
-    <footer className="mb-10 border-border border-t px-5 pt-8 pb-2 text-sm lg:mb-0 lg:px-8 lg:pb-8">
+    <footer className="border-border mb-10 border-t px-5 pt-8 pb-2 text-sm lg:mb-0 lg:px-8 lg:pb-8">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
-          <p className="font-medium text-foreground">
+          <p className="text-foreground font-medium">
             Let&apos;s work together
           </p>
 
-          <div className="flex flex-col gap-2 text-muted-foreground">
+          <div className="text-muted-foreground flex flex-col gap-2">
             <a href={`mailto:${siteConfig.email}`} className={linkStyles}>
               <EmailIcon aria-hidden="true" size={16} />
               {siteConfig.email}
@@ -50,7 +50,7 @@ const Footer: FC = () => {
               rel="noopener"
               aria-label={item.title}
               title={item.title}
-              className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-brand focus-visible:ring-offset-background inline-flex size-9 items-center justify-center rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
             >
               {item.icon}
             </a>
@@ -58,7 +58,7 @@ const Footer: FC = () => {
         </nav>
       </div>
 
-      <div className="mt-8 flex flex-col gap-2 border-border border-t pt-5 text-muted-foreground text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-border text-muted-foreground mt-8 flex flex-col gap-2 border-t pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
         <span>
           © {new Date().getFullYear()} {siteConfig.name}
         </span>
@@ -68,7 +68,7 @@ const Footer: FC = () => {
             href={siteConfig.repository}
             target="_blank"
             rel="noopener"
-            className="transition-colors hover:text-foreground"
+            className="hover:text-foreground transition-colors"
           >
             Source
           </a>
@@ -78,7 +78,7 @@ const Footer: FC = () => {
           {/* A plain-text profile for agents — see app/llms.txt/route.ts. */}
           <Link
             href="/llms.txt"
-            className="font-mono transition-colors hover:text-foreground"
+            className="hover:text-foreground font-mono transition-colors"
           >
             llms.txt
           </Link>

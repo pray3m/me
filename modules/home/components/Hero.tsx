@@ -9,15 +9,15 @@ const Hero: FC = () => {
       <BackgroundGradientAnimation />
 
       <div className="relative z-10">
-        <h1 className="mb-4 flex flex-wrap items-center gap-x-2 font-semibold text-2xl text-white leading-tight md:text-3xl">
+        <h1 className="mb-4 flex flex-wrap items-center gap-x-2 text-2xl leading-tight font-semibold text-white md:text-3xl">
           <Greeting />
-          <span className="inline-block origin-[70%_70%] animate-waving-hand text-3xl">
+          <span className="animate-waving-hand inline-block origin-[70%_70%] text-3xl">
             👋
           </span>
           <span>I&apos;m Prem.</span>
         </h1>
 
-        <p className="mb-8 font-bold text-white text-xl leading-tight">
+        <p className="mb-8 text-xl leading-tight font-bold text-white">
           I craft{" "}
           <span className="rounded bg-white px-2 text-black">
             digital experiences
@@ -26,7 +26,7 @@ const Hero: FC = () => {
           thought.
         </p>
 
-        <div className="flex flex-col gap-3 font-medium text-base text-white/90">
+        <div className="flex flex-col gap-3 text-base font-medium text-white/90">
           <div className="flex items-center gap-2">
             <MapPin size={20} className="shrink-0" />
             <span>Based in Butwal, Nepal</span>

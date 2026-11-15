@@ -10,7 +10,7 @@ const IconTile = ({ className, ...props }: ComponentProps<"span">) => (
     aria-hidden="true"
     data-slot="icon-tile"
     className={cn(
-      "flex size-7 shrink-0 select-none items-center justify-center rounded-md border border-border bg-muted font-medium text-muted-foreground text-sm ring-1 ring-border/50 ring-offset-1 ring-offset-background [&_svg]:size-3.5",
+      "border-border bg-muted text-muted-foreground ring-border/50 ring-offset-background flex size-7 shrink-0 items-center justify-center rounded-md border text-sm font-medium ring-1 ring-offset-1 select-none [&_svg]:size-3.5",
       className
     )}
     {...props}

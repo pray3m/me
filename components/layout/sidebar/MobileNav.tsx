@@ -24,7 +24,7 @@ const MobileNav: FC = () => {
 
   return (
     <MenuContext.Provider value={menuValue}>
-      <div className="fixed z-10 w-full border-border border-b bg-background p-5 shadow-xs lg:hidden">
+      <div className="border-border bg-background fixed z-10 w-full border-b p-5 shadow-xs lg:hidden">
         <div className="flex items-center justify-between">
           <ProfileHeader imageSize={44} variant="compact" />
           <div className="flex items-center">

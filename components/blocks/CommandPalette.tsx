@@ -165,8 +165,8 @@ export default function CommandPalette() {
   return (
     <DialogPrimitive.Root open={isOpen} onOpenChange={setIsOpen}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop className="data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-background/70 backdrop-blur-sm duration-150 data-closed:animate-out data-open:animate-in" />
-        <DialogPrimitive.Popup className="data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-2xl outline-none ring-1 ring-foreground/10 duration-150 data-closed:animate-out data-open:animate-in">
+        <DialogPrimitive.Backdrop className="data-closed:fade-out-0 data-open:fade-in-0 bg-background/70 data-closed:animate-out data-open:animate-in fixed inset-0 z-50 backdrop-blur-sm duration-150" />
+        <DialogPrimitive.Popup className="data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 border-border bg-popover text-popover-foreground ring-foreground/10 data-closed:animate-out data-open:animate-in fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border shadow-2xl ring-1 duration-150 outline-none">
           <DialogPrimitive.Title className="sr-only">
             Command Palette
           </DialogPrimitive.Title>
@@ -175,11 +175,11 @@ export default function CommandPalette() {
             shouldFilter={!askAssistantClicked}
             className="bg-transparent p-0"
           >
-            <div className="flex items-center gap-3 border-border/70 border-b px-4">
+            <div className="border-border/70 flex items-center gap-3 border-b px-4">
               {askAssistantClicked ? (
-                <Sparkles className="size-5 shrink-0 text-muted-foreground" />
+                <Sparkles className="text-muted-foreground size-5 shrink-0" />
               ) : (
-                <Search className="size-5 shrink-0 text-muted-foreground" />
+                <Search className="text-muted-foreground size-5 shrink-0" />
               )}
               <CommandPrimitive.Input
                 autoFocus
@@ -187,7 +187,7 @@ export default function CommandPalette() {
                 onValueChange={setQuery}
                 disabled={askAssistantClicked}
                 placeholder={askAssistantClicked ? queryDebounce : placeholder}
-                className="h-14 w-full bg-transparent text-body text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60"
+                className="text-body text-foreground placeholder:text-muted-foreground h-14 w-full bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-60"
               />
             </div>
 

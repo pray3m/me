@@ -19,7 +19,7 @@
 # Sources are the upstream OFL originals from google/fonts, pinned by commit.
 # Everything is subset to the codepoints this site actually renders (RANGES).
 #
-# Run after changing RANGES or bumping a pin:  bun run fonts:vendor
+# Run after changing RANGES or bumping a pin:  pnpm fonts:vendor
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

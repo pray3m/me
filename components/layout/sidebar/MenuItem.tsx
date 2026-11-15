@@ -58,7 +58,7 @@ const MenuItem: FC<MenuItemProps> = ({
         {isExternalUrl && isHovered && (
           <ExternalLinkIcon
             size={22}
-            className="-rotate-45 text-muted-foreground lg:transition-all lg:duration-300"
+            className="text-muted-foreground -rotate-45 lg:transition-all lg:duration-300"
           />
         )}
       </div>
@@ -73,7 +73,7 @@ const MenuItem: FC<MenuItemProps> = ({
       target={isExternalUrl ? "_blank" : ""}
       rel={isExternalUrl ? "noopener" : undefined}
       onClick={handleClick}
-      className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="focus-visible:ring-brand focus-visible:ring-offset-background block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
     >
       {itemComponent()}
     </Link>

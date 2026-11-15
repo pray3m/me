@@ -9,7 +9,7 @@ const Tag = ({ className, ...props }: ComponentProps<"span">) => (
   <span
     data-slot="tag"
     className={cn(
-      "inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2 font-mono text-muted-foreground text-xs [&_svg]:size-3.5 [&_svg]:shrink-0",
+      "border-border bg-muted/50 text-muted-foreground inline-flex h-6 items-center gap-1.5 rounded-full border px-2 font-mono text-xs [&_svg]:size-3.5 [&_svg]:shrink-0",
       className
     )}
     {...props}

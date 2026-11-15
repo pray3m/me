@@ -18,7 +18,7 @@ const BorderBeam: FC<{ size?: number; duration?: number }> = ({
     }}
   >
     <div
-      className="absolute aspect-square animate-border-beam bg-linear-to-l from-[#6366f1] via-[#a855f7] to-transparent"
+      className="animate-border-beam absolute aspect-square bg-linear-to-l from-[#6366f1] via-[#a855f7] to-transparent"
       style={
         {
           width: size,
@@ -34,7 +34,7 @@ const WhoAmI: FC = () => {
   return (
     <section className="lg:hidden">
       <div className="flex flex-col gap-6">
-        <div className="overflow-hidden rounded-3xl border-2 border-foreground/15 bg-muted shadow-[6px_6px_0px_0px_rgba(0,0,0,0.85)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.12)]">
+        <div className="border-foreground/15 bg-muted overflow-hidden rounded-3xl border-2 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.85)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.12)]">
           <Image
             src="/images/prem.jpg"
             alt="Prem Gautam"
@@ -48,20 +48,20 @@ const WhoAmI: FC = () => {
         <div className="group relative overflow-hidden rounded-3xl border-2 border-white/10 bg-[#141414] p-6 shadow-[6px_6px_0px_0px_rgba(99,102,241,0.4)]">
           <BorderBeam />
 
-          <h2 className="mb-4 font-semibold text-2xl text-neutral-100 tracking-tight md:text-3xl">
+          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-neutral-100 md:text-3xl">
             Who am I?
           </h2>
 
           <div className="space-y-4">
-            <p className="text-base text-neutral-300 leading-relaxed">
+            <p className="text-base leading-relaxed text-neutral-300">
               I&apos;m Prem, a full-stack engineer turning ideas into products
               people actually use.
             </p>
-            <p className="text-base text-neutral-300 leading-relaxed">
+            <p className="text-base leading-relaxed text-neutral-300">
               I build with React, Next.js, and Node.js. what drives me? creating
               stuff that looks great and just works.
             </p>
-            <p className="text-base text-neutral-300 leading-relaxed">
+            <p className="text-base leading-relaxed text-neutral-300">
               Let&apos;s make something awesome together!
             </p>
           </div>
@@ -71,7 +71,7 @@ const WhoAmI: FC = () => {
               href="/about"
               className="group/link inline-flex items-center gap-2 text-white transition-colors hover:text-neutral-300"
             >
-              <span className="font-semibold text-base">
+              <span className="text-base font-semibold">
                 Read more about me
               </span>
               <ArrowRight

@@ -25,15 +25,15 @@ const ProjectDetail: FC<Project> = ({
   ].filter((section) => section.body)
   const hasProjectLinks = Boolean(link_demo || link_github)
 
-  const RoleAndLinks = () => (
+  const roleAndLinks = (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
-      <div className="rounded-xl border border-border bg-muted p-4">
+      <div className="border-border bg-muted rounded-xl border p-4">
         <p className="text-muted-foreground text-sm">Role</p>
         <p className="mt-1 font-medium">{role ?? "Full-stack builder"}</p>
       </div>
 
       {hasProjectLinks && (
-        <div className="rounded-xl border border-border bg-muted p-4">
+        <div className="border-border bg-muted rounded-xl border p-4">
           <p className="text-muted-foreground text-sm">Links</p>
           <div className="mt-3">
             <ProjectLink link_demo={link_demo} link_github={link_github} />
@@ -45,7 +45,7 @@ const ProjectDetail: FC<Project> = ({
 
   return (
     <article className="space-y-8">
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="border-border bg-card overflow-hidden rounded-xl border">
         <Image
           src={image}
           width={1200}
@@ -57,9 +57,7 @@ const ProjectDetail: FC<Project> = ({
         />
       </div>
 
-      <div className="lg:hidden">
-        <RoleAndLinks />
-      </div>
+      <div className="lg:hidden">{roleAndLinks}</div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-5">
@@ -68,9 +66,9 @@ const ProjectDetail: FC<Project> = ({
           {caseStudySections.map((section) => (
             <section
               key={section.title}
-              className="space-y-2 border-border border-t pt-5"
+              className="border-border space-y-2 border-t pt-5"
             >
-              <h2 className="font-medium text-lg">{section.title}</h2>
+              <h2 className="text-lg font-medium">{section.title}</h2>
               <p className="text-muted-foreground leading-relaxed">
                 {section.body}
               </p>
@@ -79,17 +77,15 @@ const ProjectDetail: FC<Project> = ({
         </div>
 
         <aside className="space-y-5">
-          <div className="hidden space-y-5 lg:block">
-            <RoleAndLinks />
-          </div>
+          <div className="hidden space-y-5 lg:block">{roleAndLinks}</div>
 
-          <div className="rounded-xl border border-border bg-muted p-4">
+          <div className="border-border bg-muted rounded-xl border p-4">
             <p className="text-muted-foreground text-sm">Stack</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {stacks.map((stack) => (
                 <span
                   key={stack}
-                  className="rounded-full bg-background px-3 py-1 font-medium text-muted-foreground text-xs"
+                  className="bg-background text-muted-foreground rounded-full px-3 py-1 text-xs font-medium"
                 >
                   {stack}
                 </span>
@@ -98,7 +94,7 @@ const ProjectDetail: FC<Project> = ({
           </div>
 
           {metrics && metrics.length > 0 && (
-            <div className="rounded-xl border border-border bg-muted p-4">
+            <div className="border-border bg-muted rounded-xl border p-4">
               <p className="text-muted-foreground text-sm">Proof Points</p>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed">
                 {metrics.map((metric) => (
@@ -109,7 +105,7 @@ const ProjectDetail: FC<Project> = ({
           )}
 
           {highlights && highlights.length > 0 && (
-            <div className="rounded-xl border border-border bg-muted p-4">
+            <div className="border-border bg-muted rounded-xl border p-4">
               <p className="text-muted-foreground text-sm">Highlights</p>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed">
                 {highlights.map((highlight) => (

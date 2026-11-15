@@ -67,7 +67,7 @@ const CodeBlock = ({
       {!inline ? (
         <div className="relative">
           <button
-            className="absolute top-3 right-3 rounded-lg border border-border p-2 hover:bg-muted"
+            className="border-border hover:bg-muted absolute top-3 right-3 rounded-lg border p-2"
             type="button"
             aria-label="Copy to Clipboard"
             onClick={() => handleCopy(children ? children.toString() : "")}
@@ -95,7 +95,7 @@ const CodeBlock = ({
           </SyntaxHighlighter>
         </div>
       ) : (
-        <code className="rounded-md bg-muted px-2 py-1 text-foreground text-sm">
+        <code className="bg-muted text-foreground rounded-md px-2 py-1 text-sm">
           {children}
         </code>
       )}

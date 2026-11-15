@@ -4,7 +4,7 @@ import { ABOUT } from "@/common/constant/about"
 const Story: FC = () => {
   return (
     <section
-      className="space-y-4 text-foreground leading-8"
+      className="text-foreground space-y-4 leading-8"
       // biome-ignore lint/security/noDangerouslySetInnerHtml: ABOUT is trusted static content authored in-repo
       dangerouslySetInnerHTML={{ __html: ABOUT }}
     />
