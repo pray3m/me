@@ -1,6 +1,6 @@
 "use client"
 
-import { m } from "framer-motion"
+import { m } from "motion/react"
 import { type FC } from "react"
 import EmptyState from "@/components/ds/empty-state"
 import { PROJECTS } from "@/data/projects"

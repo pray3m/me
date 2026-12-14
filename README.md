@@ -41,7 +41,7 @@ cp .env.example .env.local   # fill in the keys
 pnpm dev                     # http://localhost:3000
 ```
 
-Requires Node 24 and pnpm (the version is pinned in `packageManager`).
+Requires Node 26 LTS and pnpm (the version is pinned in `packageManager`).
 
 ### Scripts
 

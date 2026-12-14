@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project
 
-Personal portfolio site `premgautam.com` — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4. Package manager is **pnpm** (version pinned in `packageManager`; use the official standalone pnpm, not corepack) on Node 24. No test runner is configured.
+Personal portfolio site `premgautam.com` — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4. Package manager is **pnpm** (version pinned in `packageManager`; use the official standalone pnpm, not corepack) on Node 26 LTS. No test runner is configured.
 
 ## Commands
 
@@ -52,7 +52,7 @@ Layered by responsibility. Adding a page typically touches an `app/` shell + a `
 
 ### Providers & global features
 
-[app/providers.tsx](app/providers.tsx) (`ProvidersSandwich`) nests: `LazyMotion` (framer-motion, `domAnimation` features only) → `MotionConfig` (`reducedMotion="user"`) → `ThemeProvider` (next-themes, class-based dark mode) → `CommandPaletteProvider` → `QueryClientProvider` (@tanstack/react-query) + `CommandPaletteMount`.
+[app/providers.tsx](app/providers.tsx) (`ProvidersSandwich`) nests: `LazyMotion` (`motion/react`, `domAnimation` features only) → `MotionConfig` (`reducedMotion="user"`) → `ThemeProvider` (next-themes, class-based dark mode) → `CommandPaletteProvider` → `QueryClientProvider` (@tanstack/react-query) + `CommandPaletteMount`.
 
 The **command palette (cmd+k)** is the AI feature: it POSTs to `/api/chat`, which calls OpenAI via `services/chatgpt`. It is **lazily loaded** — `CommandPaletteMount` `dynamic()`-imports it and mounts it on first open, keeping ~400 KB of cmdk/dialog/AI code out of every route's initial bundle. Because of that the cmd+k / Escape listener lives in `CommandPaletteProvider`, **not** in the palette: if the palette owned its own shortcut, the shortcut wouldn't exist until something else had already opened it. Keep it that way.
 
@@ -76,4 +76,4 @@ Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_
 - **Never import from the `@/components/ds` barrel in page or module code.** [index.ts](components/ds/index.ts) re-exports Dialog, Select, DropdownMenu, Tabs, Tooltip, Accordion, Form (→ react-hook-form) and Sonner, so pulling one heading off it drags the whole design system into that route's bundle. Three such imports were costing the homepage 278 KB. Always import the leaf: `@/components/ds/section-heading`, not `{ SectionHeading } from "@/components/ds"`.
 - `components/ui` (shadcn, generated) vs `components/ds` (hand-written wrappers) are easy to confuse — check which one a name lives in before editing.
 - **The blog is a stub.** `BLOG_DATA` in [BlogList.tsx](modules/blog/components/BlogList.tsx) is an empty array rendering an empty state, and `/blog` is `noIndex`. There is no `blog/[slug]` route.
-- There is **no AOS**, no SWR, and no route progress bar, whatever older docs or commit messages suggest. Scroll/motion work goes through framer-motion's `LazyMotion`.
+- There is **no AOS**, no SWR, and no route progress bar, whatever older docs or commit messages suggest. Scroll/motion work goes through `motion/react`'s `LazyMotion` (the `motion` package, formerly framer-motion).

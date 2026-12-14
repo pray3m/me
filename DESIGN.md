@@ -194,7 +194,7 @@ variant, so mobile gets it too.
   (`transition-[height] duration-200 ease-out`, `data-starting-style:h-0`,
   `data-ending-style:h-0`, `motion-reduce:transition-none`); chevrons rotate
   180°.
-- **Component animation:** `framer-motion` through **`LazyMotion` + `m.*`** with
+- **Component animation:** `motion` (`motion/react`) through **`LazyMotion` + `m.*`** with
   `domAnimation` (provider in [app/providers.tsx](app/providers.tsx)). Never
   import `motion` directly — it ships the full engine.
 - **Marquee:** `--animate-marquee` (client-logo row); pauses on hover.

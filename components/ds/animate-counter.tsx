@@ -1,6 +1,6 @@
 "use client"
 
-import { type AnimationPlaybackControls, animate } from "framer-motion"
+import { type AnimationPlaybackControls, animate } from "motion/react"
 import { type FC, type HTMLProps, useEffect, useRef } from "react"
 
 interface AnimateCounterProps extends HTMLProps<HTMLSpanElement> {

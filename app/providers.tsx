@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
-import { domAnimation, LazyMotion, MotionConfig } from "framer-motion"
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react"
 import { ThemeProvider } from "next-themes"
 import { useEffect, useState } from "react"
 import { CommandPaletteProvider } from "@/common/context/CommandPaletteContext"

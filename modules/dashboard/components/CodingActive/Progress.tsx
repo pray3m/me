@@ -1,7 +1,7 @@
 "use client"
 
 import clsx from "clsx"
-import { m, type Variants } from "framer-motion"
+import { m, type Variants } from "motion/react"
 import type { FC } from "react"
 
 interface ProgressProps {
