@@ -1,4 +1,4 @@
-import { BsGithub as GithubIcon } from "react-icons/bs"
+import { TbBrandGithub as GithubIcon } from "react-icons/tb"
 import IconTile from "@/components/ds/icon-tile"
 import {
   countThisWeek,

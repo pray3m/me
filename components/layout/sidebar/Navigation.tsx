@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { type FC, useContext } from "react"
-import { BiCommand as CommandIcon } from "react-icons/bi"
+import { TbCommand as CommandIcon } from "react-icons/tb"
 import { MENU_ITEMS, SOCIAL_MEDIA } from "@/common/constant/menu"
 import { CommandPaletteContext } from "@/common/context/CommandPaletteContext"
 import type { MenuItemProps } from "@/common/lib/types"

@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -39,7 +39,7 @@ Layered by responsibility. Adding a page typically touches an `app/` shell + a `
 - **[app/](app/)** — App Router. Route files (`page.tsx`) are thin shells: they set `metadata`, wrap content in `@/components/ds/container` + `page-heading`, and render a feature component from `modules/`. Don't put feature logic here.
 - **[modules/](modules/)** — feature UI grouped by domain (`home`, `about`, `blog`, `dashboard`, `projects`, `contact`, `cmdpalette`), each as `modules/<feature>/components/*.tsx`. This is where page-specific composition lives.
 - **[components/](components/)** — three distinct buckets, keep them separate:
-  - **[components/ui/](components/ui/)** — shadcn/ui primitives (new-york style, see [components.json](components.json)). Generated; add via the shadcn CLI rather than hand-authoring.
+  - **[components/ui/](components/ui/)** — shadcn/ui primitives (base-nova style on Base UI, see [components.json](components.json)). Generated; add via the shadcn CLI rather than hand-authoring.
   - **[components/ds/](components/ds/)** — the project's own design-system wrappers (`container`, `page-heading`, `button`, etc.) with a barrel [index.ts](components/ds/index.ts). Prefer these in app/module code.
   - **[components/blocks/](components/blocks/)** — composite app widgets (`CommandPalette`, `NowPlayingBar`, `MarkdownRenderer`, `ThemeToggle`…).
   - **[components/layout/](components/layout/)** — the sidebar shell wrapping every page.
@@ -74,6 +74,16 @@ Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_
 
 - **There is no database.** All content is static (`data/projects.ts`, `common/constant/`). The `db` tsconfig alias still points at a nonexistent `common/lib/prisma` — ignore it, or delete it.
 - **Never import from the `@/components/ds` barrel in page or module code.** [index.ts](components/ds/index.ts) re-exports Dialog, Select, DropdownMenu, Tabs, Tooltip, Accordion, Form (→ react-hook-form) and Sonner, so pulling one heading off it drags the whole design system into that route's bundle. Three such imports were costing the homepage 278 KB. Always import the leaf: `@/components/ds/section-heading`, not `{ SectionHeading } from "@/components/ds"`.
+- **Icons come from `react-icons` only.** UI glyphs use its Tabler set (`react-icons/tb`, `TbX`), and real brand/stack logos use Simple Icons (`react-icons/si`, see `common/constant/stack-icons.tsx`). Don't add lucide-react or `@tabler/icons-react`. shadcn has no react-icons option, so `components.json` keeps `iconLibrary: "tabler"` because the names map 1:1. After `shadcn add`, change `import { IconFoo } from "@tabler/icons-react"` to `import { TbFoo } from "react-icons/tb"`, rename the usages, and `pnpm remove @tabler/icons-react` if the CLI added it. react-icons default to `1em`, not 24px, so give icons outside shadcn components an explicit size.
+- Class merging uses shadcn's [`cn`](https://github.com/shadcn-ui/cn) package (a compiled drop-in for clsx + tailwind-merge; both are gone, and `next.config.mjs` aliases the `clsx` that class-variance-authority still imports to `cn`). `@/lib/utils` just re-exports it, and plain joins use `import { clsx } from "cn"`. New shadcn components import `from "cn"` directly, which is fine — it's the same function. After `shadcn add --overwrite`, run `pnpm exec biome check --write --unsafe components/ui` to re-sort classes.
 - `components/ui` (shadcn, generated) vs `components/ds` (hand-written wrappers) are easy to confuse — check which one a name lives in before editing.
 - **The blog is a stub.** `BLOG_DATA` in [BlogList.tsx](modules/blog/components/BlogList.tsx) is an empty array rendering an empty state, and `/blog` is `noIndex`. There is no `blog/[slug]` route.
 - There is **no AOS**, no SWR, and no route progress bar, whatever older docs or commit messages suggest. Scroll/motion work goes through `motion/react`'s `LazyMotion` (the `motion` package, formerly framer-motion).
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

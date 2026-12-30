@@ -1,6 +1,6 @@
-import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { type FC, Suspense } from "react"
+import { TbArrowRight } from "react-icons/tb"
 import SectionHeading from "@/components/ds/section-heading"
 import Skeleton from "@/components/ds/skeleton"
 import CodingActiveSummary from "@/modules/dashboard/components/CodingActive/CodingActiveSummary"
@@ -18,7 +18,7 @@ const ActivitySection: FC = () => {
           <span>
             <span className="hidden sm:inline">Full </span>dashboard
           </span>
-          <ArrowRight
+          <TbArrowRight
             size={18}
             className="transition-transform group-hover:translate-x-1"
           />

@@ -1,5 +1,11 @@
-import { Inbox } from "lucide-react"
-import { type FC } from "react"
+import type { FC } from "react"
+import { TbInbox } from "react-icons/tb"
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+} from "@/components/ui/empty"
 
 interface Props {
   message: string
@@ -7,10 +13,14 @@ interface Props {
 
 const EmptyState: FC<Props> = ({ message }) => {
   return (
-    <div className="text-muted-foreground flex flex-col items-center justify-center space-y-1 py-3">
-      <Inbox size={48} />
-      <p>{message}</p>
-    </div>
+    <Empty className="text-muted-foreground py-3">
+      <EmptyHeader>
+        <EmptyMedia>
+          <TbInbox size={48} />
+        </EmptyMedia>
+        <EmptyDescription>{message}</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   )
 }
 

@@ -1,6 +1,6 @@
-import { Clock, Eye } from "lucide-react"
 import Link from "next/link"
 import type { FC } from "react"
+import { TbClock, TbEye } from "react-icons/tb"
 import type { BlogItemProps } from "@/common/lib/types"
 import Card from "@/components/ds/card"
 import Image from "@/components/ds/image"
@@ -36,11 +36,11 @@ const BlogCard: FC<BlogItemProps> = ({
           </h3>
           <div className="flex gap-5">
             <div className="flex items-center gap-1">
-              <Clock size={16} />
+              <TbClock size={16} />
               <span className="text-xs">{formatShortDate(date)}</span>
             </div>
             <div className="flex items-center gap-1">
-              <Eye size={16} />
+              <TbEye size={16} />
               <span className="text-xs">{views}</span>
               <span className="text-xs">views</span>
             </div>

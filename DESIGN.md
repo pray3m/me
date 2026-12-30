@@ -221,8 +221,8 @@ Component states:
 
 - **Tag** — the only pill for stack names. Label-only in project rows (the
   Stack panel already pairs each icon with its name); icon + label in Stack.
-- **IconTile** — the leading square in a panel row: a monogram letter, a lucide
-  icon, or a logo.
+- **IconTile** — the leading square in a panel row: a monogram letter, a react-icons
+  glyph, or a logo.
 - **Buttons** — the primary CTA is `bg-brand text-brand-foreground` with
   `hover:bg-brand/90`, `ease-snappy`, and `hover:scale-[101%]`.
 - **Focus:** every interactive element shows a brand ring —

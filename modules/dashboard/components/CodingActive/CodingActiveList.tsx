@@ -1,6 +1,5 @@
-import clsx from "clsx"
+import { clsx } from "cn"
 import { type FC } from "react"
-
 import Progress from "./Progress"
 
 interface ItemProps {

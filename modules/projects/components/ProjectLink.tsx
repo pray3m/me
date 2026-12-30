@@ -1,8 +1,10 @@
 import Link from "next/link"
 import type React from "react"
 import type { ReactNode } from "react"
-import { BsGithub as GithubIcon } from "react-icons/bs"
-import { FiExternalLink as LinkIcon } from "react-icons/fi"
+import {
+  TbBrandGithub as GithubIcon,
+  TbExternalLink as LinkIcon,
+} from "react-icons/tb"
 
 interface LinkComponentProps {
   url: string

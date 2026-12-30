@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { type FC } from "react"
-import { BsBuildings as CompanyIcon } from "react-icons/bs"
+import { TbBuildings as CompanyIcon } from "react-icons/tb"
 import type { CareerProps } from "@/common/lib/types"
 import Card from "@/components/ds/card"
 import { formatDuration, formatMonthYear } from "@/lib/date"

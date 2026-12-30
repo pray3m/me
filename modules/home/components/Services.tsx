@@ -1,7 +1,7 @@
-import { Send } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
+import { TbSend } from "react-icons/tb"
 import { CLIENT_IMAGES } from "@/common/constant/client"
 import Button from "@/components/ds/button"
 import IconTile from "@/components/ds/icon-tile"
@@ -46,7 +46,7 @@ const Services: FC = () => {
         </div>
         <div className="flex items-center">
           <IconTile className="mx-4">
-            <Send />
+            <TbSend />
           </IconTile>
           <div className="border-border flex flex-1 flex-col gap-3 border-l border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // class-variance-authority still imports clsx; point it at cn so the bundle
+  // carries one class-merging implementation. cva uses a named import, which
+  // cn provides.
+  turbopack: {
+    resolveAlias: {
+      clsx: "cn",
+    },
+  },
   outputFileTracingIncludes: {
     "/opengraph-image": ["./common/styles/fonts/og/*.ttf"],
     "/projects/[slug]/opengraph-image": ["./common/styles/fonts/og/*.ttf"],

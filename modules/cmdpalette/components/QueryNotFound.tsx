@@ -1,5 +1,7 @@
-import { BiLogoGoogle as GoogleIcon } from "react-icons/bi"
-import { HiOutlineChat as AiIcon } from "react-icons/hi"
+import {
+  TbMessageCircle as AiIcon,
+  TbBrandGoogle as GoogleIcon,
+} from "react-icons/tb"
 import Button from "@/components/ds/button"
 
 interface Props {

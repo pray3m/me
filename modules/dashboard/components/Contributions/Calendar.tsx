@@ -1,6 +1,5 @@
 "use client"
-
-import clsx from "clsx"
+import { clsx } from "cn"
 import { m } from "motion/react"
 import { type FC, useState } from "react"
 
