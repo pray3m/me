@@ -78,7 +78,7 @@ so a `dark:` on a color is the signal you reached for a raw value you shouldn't.
 rings, and the active nav state — not decoration. Everything else stays neutral.
 
 **Allowed literals** (brand accents that must read identically in both themes):
-the `green-400/500` "available / now-playing" strip, Tabler brand marks (monochrome marks like Next.js / GitHub
+the `green-400/500` "available / now-playing" strip, `react-icons` brand marks (monochrome marks like Next.js / GitHub
 correctly inherit `text-foreground`), and syntax-highlighting colors.
 
 ---
@@ -221,8 +221,8 @@ Component states:
 
 - **Tag** — the only pill for stack names. Label-only in project rows (the
   Stack panel already pairs each icon with its name); icon + label in Stack.
-- **IconTile** — the leading square in a panel row: a monogram letter, a Tabler
-  icon, or a logo.
+- **IconTile** — the leading square in a panel row: a monogram letter, a react-icons
+  glyph, or a logo.
 - **Buttons** — the primary CTA is `bg-brand text-brand-foreground` with
   `hover:bg-brand/90`, `ease-snappy`, and `hover:scale-[101%]`.
 - **Focus:** every interactive element shows a brand ring —

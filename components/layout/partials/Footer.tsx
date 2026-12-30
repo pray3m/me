@@ -1,9 +1,9 @@
-import {
-  IconMail as EmailIcon,
-  IconBrandWhatsapp as WhatsappIcon,
-} from "@tabler/icons-react"
 import Link from "next/link"
 import { type FC } from "react"
+import {
+  TbMail as EmailIcon,
+  TbBrandWhatsapp as WhatsappIcon,
+} from "react-icons/tb"
 import { SOCIAL_MEDIA } from "@/common/constant/menu"
 import { siteConfig } from "@/lib/seo"
 

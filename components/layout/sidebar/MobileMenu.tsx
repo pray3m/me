@@ -1,7 +1,7 @@
-import { IconHome, IconLayoutGrid } from "@tabler/icons-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { type FC, useContext } from "react"
+import { TbHome, TbLayoutGrid } from "react-icons/tb"
 import { MenuContext } from "@/common/context/MenuContext"
 import ThemeToggleButton from "@/components/blocks/ThemeToggleButton"
 import Breakline from "@/components/ds/breakline"
@@ -38,7 +38,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ open, onOpenChange }) => {
               className="bg-secondary text-foreground hover:bg-secondary/85 inline-flex h-13 items-center justify-center gap-2 rounded-2xl px-4 font-medium transition-colors"
               onClick={hideNavbar}
             >
-              {isHome ? <IconLayoutGrid size={18} /> : <IconHome size={18} />}
+              {isHome ? <TbLayoutGrid size={18} /> : <TbHome size={18} />}
               <span>{isHome ? "Dashboard" : "Home"}</span>
             </Link>
           </div>

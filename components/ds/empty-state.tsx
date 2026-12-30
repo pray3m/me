@@ -1,5 +1,5 @@
-import { IconInbox } from "@tabler/icons-react"
 import type { FC } from "react"
+import { TbInbox } from "react-icons/tb"
 import {
   Empty,
   EmptyDescription,
@@ -16,7 +16,7 @@ const EmptyState: FC<Props> = ({ message }) => {
     <Empty className="text-muted-foreground py-3">
       <EmptyHeader>
         <EmptyMedia>
-          <IconInbox size={48} />
+          <TbInbox size={48} />
         </EmptyMedia>
         <EmptyDescription>{message}</EmptyDescription>
       </EmptyHeader>

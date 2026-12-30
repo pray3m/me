@@ -1,10 +1,5 @@
 "use client"
 
-import {
-  IconChevronDown,
-  IconChevronLeft,
-  IconChevronRight,
-} from "@tabler/icons-react"
 import * as React from "react"
 import {
   type DayButton,
@@ -12,6 +7,7 @@ import {
   getDefaultClassNames,
   type Locale,
 } from "react-day-picker"
+import { TbChevronDown, TbChevronLeft, TbChevronRight } from "react-icons/tb"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -150,21 +146,18 @@ function Calendar({
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === "left") {
             return (
-              <IconChevronLeft className={cn("size-4", className)} {...props} />
+              <TbChevronLeft className={cn("size-4", className)} {...props} />
             )
           }
 
           if (orientation === "right") {
             return (
-              <IconChevronRight
-                className={cn("size-4", className)}
-                {...props}
-              />
+              <TbChevronRight className={cn("size-4", className)} {...props} />
             )
           }
 
           return (
-            <IconChevronDown className={cn("size-4", className)} {...props} />
+            <TbChevronDown className={cn("size-4", className)} {...props} />
           )
         },
         DayButton: ({ ...props }) => (

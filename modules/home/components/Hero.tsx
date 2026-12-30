@@ -1,5 +1,5 @@
-import { IconDeviceLaptop, IconMapPin } from "@tabler/icons-react"
 import type { FC } from "react"
+import { TbDeviceLaptop, TbMapPin } from "react-icons/tb"
 import BackgroundGradientAnimation from "@/components/blocks/BackgroundGradientAnimation"
 import Greeting from "@/components/blocks/Greeting"
 
@@ -28,12 +28,12 @@ const Hero: FC = () => {
 
         <div className="flex flex-col gap-3 text-base font-medium text-white/90">
           <div className="flex items-center gap-2">
-            <IconMapPin size={20} className="shrink-0" />
+            <TbMapPin size={20} className="shrink-0" />
             <span>Based in Butwal, Nepal</span>
             <span aria-hidden="true">🇳🇵</span>
           </div>
           <div className="flex items-center gap-2">
-            <IconDeviceLaptop size={20} className="shrink-0" />
+            <TbDeviceLaptop size={20} className="shrink-0" />
             <span>Working Remotely</span>
           </div>
         </div>

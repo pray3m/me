@@ -1,9 +1,9 @@
-import { IconLoader } from "@tabler/icons-react"
+import { TbLoader } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 
 function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   return (
-    <IconLoader
+    <TbLoader
       data-slot="spinner"
       role="status"
       aria-label="Loading"

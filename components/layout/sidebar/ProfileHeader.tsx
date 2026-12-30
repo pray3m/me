@@ -1,6 +1,6 @@
-import { IconRosetteDiscountCheck } from "@tabler/icons-react"
 import Link from "next/link"
 import type { FC } from "react"
+import { TbRosetteDiscountCheck } from "react-icons/tb"
 import Image from "@/components/ds/image"
 
 interface ProfileHeaderProps {
@@ -44,7 +44,7 @@ const ProfileHeader: FC<ProfileHeaderProps> = ({
             <span className="truncate text-lg font-medium lg:text-xl">
               Prem Gautam
             </span>
-            <IconRosetteDiscountCheck
+            <TbRosetteDiscountCheck
               aria-hidden="true"
               className="text-background size-4 shrink-0 fill-sky-500"
             />

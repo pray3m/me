@@ -1,17 +1,17 @@
 "use client"
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import {
-  IconMoon as DarkModeIcon,
-  IconPalette,
-  IconSearch,
-  IconSparkles,
-  IconSun as LightModeIcon,
-} from "@tabler/icons-react"
 import { Command as CommandPrimitive } from "cmdk"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useContext, useEffect, useState } from "react"
+import {
+  TbMoon as DarkModeIcon,
+  TbSun as LightModeIcon,
+  TbPalette,
+  TbSearch,
+  TbSparkles,
+} from "react-icons/tb"
 import { useDebounceValue } from "usehooks-ts"
 import { EXTERNAL_LINKS, MENU_ITEMS } from "@/common/constant/menu"
 import { CommandPaletteContext } from "@/common/context/CommandPaletteContext"
@@ -127,7 +127,7 @@ export default function CommandPalette() {
       title: "✦ FOUND A SECRET",
       children: [
         {
-          icon: <IconPalette size={20} />,
+          icon: <TbPalette size={20} />,
           title: "Design system",
           href: "/design",
           isExternal: false,
@@ -182,9 +182,9 @@ export default function CommandPalette() {
           >
             <div className="border-border/70 flex items-center gap-3 border-b px-4">
               {askAssistantClicked ? (
-                <IconSparkles className="text-muted-foreground size-5 shrink-0" />
+                <TbSparkles className="text-muted-foreground size-5 shrink-0" />
               ) : (
-                <IconSearch className="text-muted-foreground size-5 shrink-0" />
+                <TbSearch className="text-muted-foreground size-5 shrink-0" />
               )}
               <CommandPrimitive.Input
                 autoFocus

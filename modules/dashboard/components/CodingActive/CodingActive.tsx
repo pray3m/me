@@ -1,5 +1,5 @@
-import { IconClockCode as WakatimeIcon } from "@tabler/icons-react"
 import Link from "next/link"
+import { SiWakatime as WakatimeIcon } from "react-icons/si"
 import SectionHeading from "@/components/ds/section-heading"
 import SectionSubHeading from "@/components/ds/section-sub-heading"
 import { relativeTimeFromNow } from "@/lib/date"

@@ -1,9 +1,9 @@
 "use client"
 
-import { IconBrandSpotify, IconCircleX } from "@tabler/icons-react"
 import { useQuery } from "@tanstack/react-query"
 import Image from "next/image"
 import { useState } from "react"
+import { TbBrandSpotify, TbCircleX } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 import { fetcher } from "@/services/fetcher"
 import AnimatedBars from "./AnimatedBars"
@@ -58,10 +58,7 @@ const NowPlayingCard = () => {
           className="m-2 flex cursor-pointer items-center justify-center rounded-full bg-neutral-950 transition-all duration-100"
           onClick={handleMusicToggle}
         >
-          <IconBrandSpotify
-            size={44}
-            className="animate-pulse text-green-500"
-          />
+          <TbBrandSpotify size={44} className="animate-pulse text-green-500" />
         </button>
       ) : (
         <div className="mt-5 flex items-center justify-between rounded-md bg-green-400 px-3 py-2 text-neutral-900 dark:bg-green-500">
@@ -97,7 +94,7 @@ const NowPlayingCard = () => {
               className="cursor-pointer text-neutral-900"
               onClick={handleMusicToggle}
             >
-              <IconCircleX size={28} className="pt-0.5" />
+              <TbCircleX size={28} className="pt-0.5" />
             </button>
           </div>
         </div>

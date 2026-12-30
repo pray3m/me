@@ -2,9 +2,9 @@
 
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { IconLayoutSidebar } from "@tabler/icons-react"
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
+import { TbLayoutSidebar } from "react-icons/tb"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
@@ -270,7 +270,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <IconLayoutSidebar />
+      <TbLayoutSidebar />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )

@@ -1,10 +1,6 @@
-import {
-  IconArrowRight,
-  IconChevronDown,
-  IconLink as LinkIcon,
-} from "@tabler/icons-react"
 import Link from "next/link"
 import type { FC } from "react"
+import { TbLink as LinkIcon, TbArrowRight, TbChevronDown } from "react-icons/tb"
 import IconTile from "@/components/ds/icon-tile"
 import Tag from "@/components/ds/tag"
 import {
@@ -77,7 +73,7 @@ const ProjectListItem: FC<Props> = ({
                 <TooltipContent>Open project</TooltipContent>
               </Tooltip>
             )}
-            <IconChevronDown
+            <TbChevronDown
               aria-hidden="true"
               size={16}
               className="text-muted-foreground shrink-0 transition-transform duration-200 group-data-open/project:rotate-180"
@@ -113,7 +109,7 @@ const ProjectListItem: FC<Props> = ({
               className="group/link text-brand hover:text-brand-hover inline-flex items-center gap-1 text-sm font-medium transition-colors outline-none focus-visible:underline"
             >
               Read case study
-              <IconArrowRight
+              <TbArrowRight
                 size={14}
                 className="transition-transform group-hover/link:translate-x-0.5"
               />

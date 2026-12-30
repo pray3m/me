@@ -2,8 +2,8 @@
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
-import { IconCheck } from "@tabler/icons-react"
 import * as React from "react"
+import { TbCheck } from "react-icons/tb"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -130,7 +130,7 @@ function MenubarCheckboxItem({
     >
       <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
         <MenuPrimitive.CheckboxItemIndicator>
-          <IconCheck />
+          <TbCheck />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -164,7 +164,7 @@ function MenubarRadioItem({
     >
       <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
         <MenuPrimitive.RadioItemIndicator>
-          <IconCheck />
+          <TbCheck />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

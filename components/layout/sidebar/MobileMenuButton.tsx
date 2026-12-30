@@ -1,5 +1,5 @@
-import { IconMenu2, IconX } from "@tabler/icons-react"
 import type { FC } from "react"
+import { TbMenu2, TbX } from "react-icons/tb"
 
 interface MobileMenuButtonProps {
   expandMenu: boolean
@@ -21,7 +21,7 @@ const MobileMenuButton: FC<MobileMenuButtonProps> = ({
         className="text-foreground/80 hover:text-foreground focus-visible:ring-brand focus-visible:ring-offset-background inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         onClick={() => setExpandMenu(!expandMenu)}
       >
-        {!expandMenu ? <IconMenu2 size={34} /> : <IconX size={34} />}
+        {!expandMenu ? <TbMenu2 size={34} /> : <TbX size={34} />}
       </button>
     </div>
   )

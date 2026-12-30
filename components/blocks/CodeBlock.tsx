@@ -1,9 +1,6 @@
-import {
-  IconCircleCheck as CheckIcon,
-  IconCopy as CopyIcon,
-} from "@tabler/icons-react"
 import dynamic from "next/dynamic"
 import { ReactNode, useEffect, useState } from "react"
+import { TbCircleCheck as CheckIcon, TbCopy as CopyIcon } from "react-icons/tb"
 // import { CodeProps } from "react-markdown/lib/ast-to-react" // REMOVE THIS LINE
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter"
 import css from "react-syntax-highlighter/dist/cjs/languages/prism/css"

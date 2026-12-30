@@ -1,8 +1,8 @@
 "use client"
 
-import { IconCommand as CommandIcon } from "@tabler/icons-react"
 import Link from "next/link"
 import { type FC, useContext } from "react"
+import { TbCommand as CommandIcon } from "react-icons/tb"
 import { MENU_ITEMS, SOCIAL_MEDIA } from "@/common/constant/menu"
 import { CommandPaletteContext } from "@/common/context/CommandPaletteContext"
 import type { MenuItemProps } from "@/common/lib/types"

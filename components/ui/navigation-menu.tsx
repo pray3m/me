@@ -1,6 +1,6 @@
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
-import { IconChevronDown } from "@tabler/icons-react"
 import { cva } from "class-variance-authority"
+import { TbChevronDown } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 
 function NavigationMenu({
@@ -70,7 +70,7 @@ function NavigationMenuTrigger({
       {...props}
     >
       {children}{" "}
-      <IconChevronDown
+      <TbChevronDown
         className="relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180 group-data-popup-open/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />

@@ -1,5 +1,5 @@
-import { IconArrowUpRight } from "@tabler/icons-react"
 import type { FC } from "react"
+import { TbArrowUpRight } from "react-icons/tb"
 import SectionHeading from "@/components/ds/section-heading"
 import ExperienceTimeline from "@/modules/about/components/ExperienceTimeline"
 
@@ -19,7 +19,7 @@ const ExperienceSection: FC = () => {
           <span>
             <span className="hidden sm:inline">View on </span>LinkedIn
           </span>
-          <IconArrowUpRight
+          <TbArrowUpRight
             size={18}
             className="transition-transform group-hover:-translate-y-0.5"
           />

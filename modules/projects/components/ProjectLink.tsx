@@ -1,10 +1,10 @@
-import {
-  IconBrandGithub as GithubIcon,
-  IconExternalLink as LinkIcon,
-} from "@tabler/icons-react"
 import Link from "next/link"
 import type React from "react"
 import type { ReactNode } from "react"
+import {
+  TbBrandGithub as GithubIcon,
+  TbExternalLink as LinkIcon,
+} from "react-icons/tb"
 
 interface LinkComponentProps {
   url: string

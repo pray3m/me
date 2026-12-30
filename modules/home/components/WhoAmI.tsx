@@ -1,6 +1,6 @@
-import { IconArrowRight } from "@tabler/icons-react"
 import Link from "next/link"
 import type { CSSProperties, FC } from "react"
+import { TbArrowRight } from "react-icons/tb"
 import Image from "@/components/ds/image"
 
 const BorderBeam: FC<{ size?: number; duration?: number }> = ({
@@ -74,7 +74,7 @@ const WhoAmI: FC = () => {
               <span className="text-base font-semibold">
                 Read more about me
               </span>
-              <IconArrowRight
+              <TbArrowRight
                 size={20}
                 className="transition-transform group-hover/link:translate-x-1"
               />

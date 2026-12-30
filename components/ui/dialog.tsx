@@ -1,8 +1,8 @@
 "use client"
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { IconX } from "@tabler/icons-react"
 import * as React from "react"
+import { TbX } from "react-icons/tb"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -69,7 +69,7 @@ function DialogContent({
               />
             }
           >
-            <IconX />
+            <TbX />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}

@@ -1,5 +1,5 @@
-import { IconBriefcase as CareerIcon, IconDownload } from "@tabler/icons-react"
 import Link from "next/link"
+import { TbBriefcase as CareerIcon, TbDownload } from "react-icons/tb"
 import { CAREERS } from "@/common/constant/careers"
 import SectionHeading from "@/components/ds/section-heading"
 import SectionSubHeading from "@/components/ds/section-sub-heading"
@@ -24,7 +24,7 @@ const CareerList = () => {
             rel="noopener"
             className="group text-muted-foreground ease-snappy hover:text-foreground flex items-center gap-2 transition-colors duration-150"
           >
-            <IconDownload className="ease-snappy transition-transform duration-150 group-hover:-translate-x-0.5" />{" "}
+            <TbDownload className="ease-snappy transition-transform duration-150 group-hover:-translate-x-0.5" />{" "}
             <span>Download Resume</span>
           </Link>
         </SectionSubHeading>

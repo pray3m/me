@@ -1,5 +1,5 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
-import { IconChevronDown, IconChevronUp } from "@tabler/icons-react"
+import { TbChevronDown, TbChevronUp } from "react-icons/tb"
 import { cn } from "@/lib/utils"
 
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
@@ -38,11 +38,11 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <IconChevronDown
+        <TbChevronDown
           data-slot="accordion-trigger-icon"
           className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
         />
-        <IconChevronUp
+        <TbChevronUp
           data-slot="accordion-trigger-icon"
           className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
         />

@@ -1,7 +1,7 @@
 import {
-  IconMessageCircle as AiIcon,
-  IconBrandGoogle as GoogleIcon,
-} from "@tabler/icons-react"
+  TbMessageCircle as AiIcon,
+  TbBrandGoogle as GoogleIcon,
+} from "react-icons/tb"
 import Button from "@/components/ds/button"
 
 interface Props {
