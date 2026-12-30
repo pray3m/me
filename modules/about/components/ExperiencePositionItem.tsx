@@ -1,4 +1,4 @@
-import { Briefcase, ChevronDown, GraduationCap } from "lucide-react"
+import { IconBriefcase, IconChevronDown, IconSchool } from "@tabler/icons-react"
 import type { FC } from "react"
 import type { ExperiencePositionProps } from "@/common/lib/types"
 import IconTile from "@/components/ds/icon-tile"
@@ -23,7 +23,7 @@ const ExperiencePositionItem: FC<Props> = ({
   stacks,
   defaultOpen = false,
 }) => {
-  const RoleIcon = type === "Internship" ? GraduationCap : Briefcase
+  const RoleIcon = type === "Internship" ? IconSchool : IconBriefcase
   const period = `${formatMonthYear(start_date)} — ${
     end_date ? formatMonthYear(end_date) : "Present"
   }`
@@ -51,7 +51,7 @@ const ExperiencePositionItem: FC<Props> = ({
               </p>
             </div>
 
-            <ChevronDown
+            <IconChevronDown
               aria-hidden="true"
               size={16}
               className="text-muted-foreground shrink-0 transition-transform duration-200 group-data-open/role:rotate-180"

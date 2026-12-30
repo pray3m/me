@@ -1,4 +1,4 @@
-import { Briefcase, MapPin } from "lucide-react"
+import { IconBriefcase, IconMapPin } from "@tabler/icons-react"
 import { type FC } from "react"
 import Greeting from "@/components/blocks/Greeting"
 import LocalTime from "@/components/blocks/LocalTime"
@@ -14,14 +14,14 @@ const Introduction: FC = () => {
 
       <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
         <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
-          <Briefcase aria-hidden="true" className="size-4" />
+          <IconBriefcase aria-hidden="true" className="size-4" />
           Full-Stack Engineer
           <span className="text-muted-foreground font-normal">
             · {professionalYears}.5+ yrs
           </span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <MapPin aria-hidden="true" className="size-4" />
+          <IconMapPin aria-hidden="true" className="size-4" />
           Butwal, Nepal
         </span>
         <LocalTime />

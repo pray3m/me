@@ -1,6 +1,8 @@
+import {
+  IconMail as EmailIcon,
+  IconBrandWhatsapp as WhatsappIcon,
+} from "@tabler/icons-react"
 import { type FC, type ReactNode } from "react"
-import { FaWhatsapp as WhatsappIcon } from "react-icons/fa6"
-import { HiOutlineMail as EmailIcon } from "react-icons/hi"
 import Button from "@/components/ds/button"
 import { siteConfig } from "@/lib/seo"
 

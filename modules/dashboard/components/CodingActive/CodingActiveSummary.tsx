@@ -1,4 +1,4 @@
-import { SiWakatime as WakatimeIcon } from "react-icons/si"
+import { IconClockCode as WakatimeIcon } from "@tabler/icons-react"
 import IconTile from "@/components/ds/icon-tile"
 import { getReadStatsData } from "@/modules/dashboard/data/coding-stats"
 import Progress from "./Progress"

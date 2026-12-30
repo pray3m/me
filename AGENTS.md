@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -74,6 +74,16 @@ Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_
 
 - **There is no database.** All content is static (`data/projects.ts`, `common/constant/`). The `db` tsconfig alias still points at a nonexistent `common/lib/prisma` — ignore it, or delete it.
 - **Never import from the `@/components/ds` barrel in page or module code.** [index.ts](components/ds/index.ts) re-exports Dialog, Select, DropdownMenu, Tabs, Tooltip, Accordion, Form (→ react-hook-form) and Sonner, so pulling one heading off it drags the whole design system into that route's bundle. Three such imports were costing the homepage 278 KB. Always import the leaf: `@/components/ds/section-heading`, not `{ SectionHeading } from "@/components/ds"`.
+- **Icons are Tabler only** (`@tabler/icons-react`; `components.json` has `iconLibrary: "tabler"`, so new shadcn components arrive with Tabler too). Don't reintroduce lucide-react or react-icons. Brands Tabler lacks (WakaTime, NestJS, Postgres, etc. in `common/constant/stack-icons.tsx`) use the closest generic Tabler glyph.
+- The shadcn CLI (4.24) rewrites `@/lib/utils` to a bogus `cn` npm package when re-adding components. After `shadcn add --overwrite`, swap `from "cn"` back to `@/lib/utils`, `pnpm remove cn`, and run `pnpm exec biome check --write --unsafe components/ui` to re-sort classes.
 - `components/ui` (shadcn, generated) vs `components/ds` (hand-written wrappers) are easy to confuse — check which one a name lives in before editing.
 - **The blog is a stub.** `BLOG_DATA` in [BlogList.tsx](modules/blog/components/BlogList.tsx) is an empty array rendering an empty state, and `/blog` is `noIndex`. There is no `blog/[slug]` route.
 - There is **no AOS**, no SWR, and no route progress bar, whatever older docs or commit messages suggest. Scroll/motion work goes through `motion/react`'s `LazyMotion` (the `motion` package, formerly framer-motion).
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,4 +1,4 @@
-import { BadgeCheck } from "lucide-react"
+import { IconRosetteDiscountCheck } from "@tabler/icons-react"
 import Link from "next/link"
 import type { FC } from "react"
 import Image from "@/components/ds/image"
@@ -44,7 +44,7 @@ const ProfileHeader: FC<ProfileHeaderProps> = ({
             <span className="truncate text-lg font-medium lg:text-xl">
               Prem Gautam
             </span>
-            <BadgeCheck
+            <IconRosetteDiscountCheck
               aria-hidden="true"
               className="text-background size-4 shrink-0 fill-sky-500"
             />

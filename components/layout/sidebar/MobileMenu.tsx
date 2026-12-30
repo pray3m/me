@@ -1,4 +1,4 @@
-import { Home, LayoutGrid } from "lucide-react"
+import { IconHome, IconLayoutGrid } from "@tabler/icons-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { type FC, useContext } from "react"
@@ -38,7 +38,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ open, onOpenChange }) => {
               className="bg-secondary text-foreground hover:bg-secondary/85 inline-flex h-13 items-center justify-center gap-2 rounded-2xl px-4 font-medium transition-colors"
               onClick={hideNavbar}
             >
-              {isHome ? <LayoutGrid size={18} /> : <Home size={18} />}
+              {isHome ? <IconLayoutGrid size={18} /> : <IconHome size={18} />}
               <span>{isHome ? "Dashboard" : "Home"}</span>
             </Link>
           </div>

@@ -1,8 +1,8 @@
 "use client"
 
+import { IconBrandSpotify } from "@tabler/icons-react"
 import { useQuery } from "@tanstack/react-query"
 import Image from "next/image"
-import { BsSpotify } from "react-icons/bs"
 import { fetcher } from "@/services/fetcher"
 import AnimatedBars from "./AnimatedBars"
 
@@ -52,14 +52,14 @@ const NowPlayingBar = () => {
           </div>
         ) : (
           <div className="flex items-center gap-1">
-            <BsSpotify size={16} className="mr-1" />
+            <IconBrandSpotify size={16} className="mr-1" />
             <div className="pt-0.5">Not Playing</div>
           </div>
         )}
 
         {data?.songUrl && (
           <div className="flex items-center gap-1">
-            <BsSpotify size={16} className="mr-0.5" />
+            <IconBrandSpotify size={16} className="mr-0.5" />
             <span className="pt-0.5">Listening on pray3m-devices</span>
           </div>
         )}

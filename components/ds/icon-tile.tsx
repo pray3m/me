@@ -2,7 +2,7 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Square leading tile for list rows: a monogram, a lucide icon, or a logo.
+ * Square leading tile for list rows: a monogram, a Tabler icon, or a logo.
  * Decorative by default — the row's text carries the meaning.
  */
 const IconTile = ({ className, ...props }: ComponentProps<"span">) => (

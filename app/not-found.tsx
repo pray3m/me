@@ -1,4 +1,4 @@
-import { ArrowLeft, Compass } from "lucide-react"
+import { IconArrowLeft, IconCompass } from "@tabler/icons-react"
 import type { NextPage } from "next"
 import Link from "next/link"
 import Button from "@/components/ds/button"
@@ -22,7 +22,7 @@ const NotFoundPage: NextPage = () => {
       <div className="flex flex-wrap justify-center gap-3">
         <Button
           nativeButton={false}
-          icon={<ArrowLeft size={18} />}
+          icon={<IconArrowLeft size={18} />}
           render={<Link href="/" />}
         >
           Back to home
@@ -31,7 +31,7 @@ const NotFoundPage: NextPage = () => {
           href="/projects"
           className="border-border bg-background hover:bg-muted inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors"
         >
-          <Compass size={18} />
+          <IconCompass size={18} />
           See projects
         </Link>
       </div>

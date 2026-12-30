@@ -1,7 +1,7 @@
+import { IconArrowNarrowRight as ExternalLinkIcon } from "@tabler/icons-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { type FC, useContext, useState } from "react"
-import { BsArrowRightShort as ExternalLinkIcon } from "react-icons/bs"
 import { MenuContext } from "@/common/context/MenuContext"
 import type { MenuItemProps } from "@/common/lib/types"
 

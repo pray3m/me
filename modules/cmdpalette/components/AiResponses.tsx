@@ -1,7 +1,7 @@
 "use client"
 
+import { IconCircleArrowLeft as BackButton } from "@tabler/icons-react"
 import dynamic from "next/dynamic"
-import { BiLeftArrowCircle as BackButton } from "react-icons/bi"
 import Typewriter from "typewriter-effect"
 import Button from "@/components/ds/button"
 

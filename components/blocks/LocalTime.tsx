@@ -1,6 +1,6 @@
 "use client"
 
-import { Clock } from "lucide-react"
+import { IconClock } from "@tabler/icons-react"
 import type { FC } from "react"
 import useClock from "@/hooks/use-clock"
 import { formatNepalTime } from "@/lib/date"
@@ -12,7 +12,7 @@ const LocalTime: FC = () => {
 
   return (
     <span className="inline-flex items-center gap-1.5">
-      <Clock aria-hidden="true" className="size-4" />
+      <IconClock aria-hidden="true" className="size-4" />
       <span className="tabular-nums">
         {now ? (
           <>

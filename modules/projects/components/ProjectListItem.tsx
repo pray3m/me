@@ -1,4 +1,8 @@
-import { ArrowRight, ChevronDown, Link as LinkIcon } from "lucide-react"
+import {
+  IconArrowRight,
+  IconChevronDown,
+  IconLink as LinkIcon,
+} from "@tabler/icons-react"
 import Link from "next/link"
 import type { FC } from "react"
 import IconTile from "@/components/ds/icon-tile"
@@ -73,7 +77,7 @@ const ProjectListItem: FC<Props> = ({
                 <TooltipContent>Open project</TooltipContent>
               </Tooltip>
             )}
-            <ChevronDown
+            <IconChevronDown
               aria-hidden="true"
               size={16}
               className="text-muted-foreground shrink-0 transition-transform duration-200 group-data-open/project:rotate-180"
@@ -109,7 +113,7 @@ const ProjectListItem: FC<Props> = ({
               className="group/link text-brand hover:text-brand-hover inline-flex items-center gap-1 text-sm font-medium transition-colors outline-none focus-visible:underline"
             >
               Read case study
-              <ArrowRight
+              <IconArrowRight
                 size={14}
                 className="transition-transform group-hover/link:translate-x-0.5"
               />

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { IconArrowRight } from "@tabler/icons-react"
 import Link from "next/link"
 import type { CSSProperties, FC } from "react"
 import Image from "@/components/ds/image"
@@ -74,7 +74,7 @@ const WhoAmI: FC = () => {
               <span className="text-base font-semibold">
                 Read more about me
               </span>
-              <ArrowRight
+              <IconArrowRight
                 size={20}
                 className="transition-transform group-hover/link:translate-x-1"
               />

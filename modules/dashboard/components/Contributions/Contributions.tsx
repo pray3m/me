@@ -1,5 +1,5 @@
+import { IconBrandGithub } from "@tabler/icons-react"
 import Link from "next/link"
-import { BsGithub } from "react-icons/bs"
 import SectionHeading from "@/components/ds/section-heading"
 import SectionSubHeading from "@/components/ds/section-sub-heading"
 import { getContributionCalendar } from "@/modules/dashboard/data/contributions"
@@ -13,7 +13,7 @@ const Contributions = async () => {
     <section className="flex flex-col gap-y-2">
       <SectionHeading
         title="Contributions"
-        icon={<BsGithub className="mr-1" />}
+        icon={<IconBrandGithub className="mr-1" />}
       />
 
       <SectionSubHeading>

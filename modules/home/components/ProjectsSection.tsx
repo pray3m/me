@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown } from "lucide-react"
+import { IconArrowRight, IconChevronDown } from "@tabler/icons-react"
 import Link from "next/link"
 import SectionHeading from "@/components/ds/section-heading"
 import {
@@ -40,7 +40,7 @@ const ProjectsSection = () => {
           <span>
             View all <span className="hidden sm:inline">projects</span>
           </span>
-          <ArrowRight
+          <IconArrowRight
             size={18}
             className="transition-transform group-hover:translate-x-1"
           />
@@ -77,7 +77,7 @@ const ProjectsSection = () => {
                 <span className="hidden group-data-open/more:inline">
                   Show less
                 </span>
-                <ChevronDown
+                <IconChevronDown
                   aria-hidden="true"
                   size={16}
                   className="transition-transform duration-200 group-data-open/more:rotate-180"
