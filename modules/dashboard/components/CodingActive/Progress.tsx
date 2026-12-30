@@ -1,6 +1,5 @@
 "use client"
-
-import clsx from "clsx"
+import { clsx } from "cn"
 import { m, type Variants } from "motion/react"
 import type { FC } from "react"
 

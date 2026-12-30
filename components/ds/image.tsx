@@ -1,6 +1,5 @@
 "use client"
-
-import clsx from "clsx"
+import { clsx } from "cn"
 import NextImage, { type ImageProps as NextImageProps } from "next/image"
 import React from "react"
 
