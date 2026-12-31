@@ -2,6 +2,7 @@
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { Command as CommandPrimitive } from "cmdk"
+import dynamic from "next/dynamic"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useContext, useEffect, useState } from "react"
@@ -10,9 +11,9 @@ import {
   TbSun as LightModeIcon,
   TbPalette,
   TbSearch,
-  TbSparkles,
 } from "react-icons/tb"
 import { useDebounceValue } from "usehooks-ts"
+import { MAX_QUESTION_LENGTH } from "@/common/constant/assistant"
 import { EXTERNAL_LINKS, MENU_ITEMS } from "@/common/constant/menu"
 import { CommandPaletteContext } from "@/common/context/CommandPaletteContext"
 import type { MenuItemProps } from "@/common/lib/types"
@@ -24,10 +25,12 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { useIsMobile } from "@/hooks/use-mobile"
-import AiLoading from "@/modules/cmdpalette/components/AiLoading"
-import AiResponses from "@/modules/cmdpalette/components/AiResponses"
 import QueryNotFound from "@/modules/cmdpalette/components/QueryNotFound"
-import { sendMessage } from "@/services/chatgpt"
+
+// The AI SDK client + markdown renderer load only once someone asks a question.
+const AiChat = dynamic(() => import("@/modules/cmdpalette/components/AiChat"), {
+  ssr: false,
+})
 
 interface MenuOptionItemProps extends MenuItemProps {
   click?: () => void
@@ -45,10 +48,8 @@ export default function CommandPalette() {
 
   const [query, setQuery] = useState<string>("")
   const [placeholderIndex, setPlaceholderIndex] = useState(0)
-  const [askAssistantClicked, setAskAssistantClicked] = useState(false)
-  const [aiLoading, setAiLoading] = useState(false)
-  const [aiResponse, setAiResponse] = useState("")
-  const [aiFinished, setAiFinished] = useState(false)
+  // The question that opened the AI chat; `null` while browsing commands.
+  const [aiQuestion, setAiQuestion] = useState<string | null>(null)
   const { isOpen, setIsOpen } = useContext(CommandPaletteContext)
 
   const [queryDebounce] = useDebounceValue(query, 300)
@@ -68,23 +69,12 @@ export default function CommandPalette() {
     return () => clearTimeout(timer)
   }, [isMobile])
 
-  const handleAiClose = () => {
-    setAskAssistantClicked(false)
-    setAiResponse("")
-    setAiFinished(false)
-  }
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only reset palette state when open/close toggles
   useEffect(() => {
     if (!isOpen) {
       setQuery("")
-      handleAiClose()
+      setAiQuestion(null)
     }
   }, [isOpen])
-
-  useEffect(() => {
-    if (aiResponse?.includes("```")) setAiFinished(true)
-  }, [aiResponse])
 
   const menuOptions: MenuOptionProps[] = [
     {
@@ -153,18 +143,16 @@ export default function CommandPalette() {
     }
   }
 
+  // Both actions read the live query, not the debounced one: pressing a
+  // button right after typing must not send a half-typed question.
   const handleFindGoogle = () => {
-    const url = `https://www.google.com/search?q=${queryDebounce}&ref=premgautam.com`
-    window.open(url, "_blank", "noopener")
+    const q = encodeURIComponent(query.trim())
+    window.open(`https://www.google.com/search?q=${q}`, "_blank", "noopener")
   }
 
-  const handleAskAiAssistant = async () => {
-    setAskAssistantClicked(true)
-    setAiLoading(true)
-
-    const response = await sendMessage(queryDebounce)
-    setAiResponse(response)
-    setAiLoading(false)
+  const handleAskAiAssistant = () => {
+    const question = query.trim().slice(0, MAX_QUESTION_LENGTH)
+    if (question) setAiQuestion(question)
   }
 
   return (
@@ -176,40 +164,21 @@ export default function CommandPalette() {
             Command Palette
           </DialogPrimitive.Title>
 
-          <Command
-            shouldFilter={!askAssistantClicked}
-            className="bg-transparent p-0"
-          >
-            <div className="border-border/70 flex items-center gap-3 border-b px-4">
-              {askAssistantClicked ? (
-                <TbSparkles className="text-muted-foreground size-5 shrink-0" />
-              ) : (
+          {aiQuestion ? (
+            <AiChat question={aiQuestion} onBack={() => setAiQuestion(null)} />
+          ) : (
+            <Command className="bg-transparent p-0">
+              <div className="border-border/70 flex items-center gap-3 border-b px-4">
                 <TbSearch className="text-muted-foreground size-5 shrink-0" />
-              )}
-              <CommandPrimitive.Input
-                autoFocus
-                value={query}
-                onValueChange={setQuery}
-                disabled={askAssistantClicked}
-                placeholder={askAssistantClicked ? queryDebounce : placeholder}
-                className="text-body text-foreground placeholder:text-muted-foreground h-14 w-full bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-60"
-              />
-            </div>
-
-            {askAssistantClicked ? (
-              <div className="max-h-[60vh] overflow-y-auto px-6 pt-4 pb-6">
-                {aiLoading ? (
-                  <AiLoading />
-                ) : (
-                  <AiResponses
-                    response={aiResponse}
-                    isAiFinished={aiFinished}
-                    onAiFinished={() => setAiFinished(true)}
-                    onAiClose={handleAiClose}
-                  />
-                )}
+                <CommandPrimitive.Input
+                  autoFocus
+                  value={query}
+                  onValueChange={setQuery}
+                  placeholder={placeholder}
+                  className="text-body text-foreground placeholder:text-muted-foreground h-14 w-full bg-transparent outline-none"
+                />
               </div>
-            ) : (
+
               <CommandList className="max-h-[60vh] p-2">
                 {queryDebounce && (
                   <CommandEmpty className="p-0">
@@ -236,8 +205,8 @@ export default function CommandPalette() {
                   </CommandGroup>
                 ))}
               </CommandList>
-            )}
-          </Command>
+            </Command>
+          )}
         </DialogPrimitive.Popup>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

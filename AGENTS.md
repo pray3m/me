@@ -43,7 +43,7 @@ Layered by responsibility. Adding a page typically touches an `app/` shell + a `
   - **[components/ds/](components/ds/)** — the project's own design-system wrappers (`container`, `page-heading`, `button`, etc.) with a barrel [index.ts](components/ds/index.ts). Prefer these in app/module code.
   - **[components/blocks/](components/blocks/)** — composite app widgets (`CommandPalette`, `NowPlayingBar`, `MarkdownRenderer`, `ThemeToggle`…).
   - **[components/layout/](components/layout/)** — the sidebar shell wrapping every page.
-- **[services/](services/)** — external API clients: `chatgpt` (OpenAI), `github`, `wakatime`, `spotify`, plus `fetcher` (a plain `fetch` + `res.json()` helper). Keep all third-party calls here.
+- **[services/](services/)** — external API clients: `assistant` (AI SDK via the Vercel AI Gateway, `server-only`), `github`, `wakatime`, `spotify`, plus `fetcher` (a plain `fetch` + `res.json()` helper). Keep all third-party calls here.
 - **[app/api/](app/api/)** — only two handlers: `chat` and `now-playing`. There are **two** data-fetching shapes, not one:
   - Client-side (`now-playing`): client → `fetcher` via react-query → `app/api/now-playing` → `services/spotify`.
   - Server-side (dashboard): the `github` and `wakatime` services are called **directly from Server Components** ([Contributions](modules/dashboard/components/Contributions/Contributions.tsx), [CodingActive](modules/dashboard/components/CodingActive/CodingActive.tsx)) with no API route in between. Don't add one out of habit.
@@ -54,13 +54,13 @@ Layered by responsibility. Adding a page typically touches an `app/` shell + a `
 
 [app/providers.tsx](app/providers.tsx) (`ProvidersSandwich`) nests: `LazyMotion` (`motion/react`, `domAnimation` features only) → `MotionConfig` (`reducedMotion="user"`) → `ThemeProvider` (next-themes, class-based dark mode) → `CommandPaletteProvider` → `QueryClientProvider` (@tanstack/react-query) + `CommandPaletteMount`.
 
-The **command palette (cmd+k)** is the AI feature: it POSTs to `/api/chat`, which calls OpenAI via `services/chatgpt`. It is **lazily loaded** — `CommandPaletteMount` `dynamic()`-imports it and mounts it on first open, keeping ~400 KB of cmdk/dialog/AI code out of every route's initial bundle. Because of that the cmd+k / Escape listener lives in `CommandPaletteProvider`, **not** in the palette: if the palette owned its own shortcut, the shortcut wouldn't exist until something else had already opened it. Keep it that way.
+The **command palette (cmd+k)** is the AI feature: `useChat` (`@ai-sdk/react`) streams from `/api/chat`, which checks Vercel BotID, validates the conversation with Zod, and calls `services/assistant` (`streamText` through the AI Gateway: `anthropic/claude-haiku-5.5` with fallback models, so one retired model can't break it). Answers are grounded only in the site's own public data via [lib/portfolio-context.ts](lib/portfolio-context.ts); limits live in [common/constant/assistant.ts](common/constant/assistant.ts). BotID's client half is [instrumentation-client.ts](instrumentation-client.ts). It is **lazily loaded** — `CommandPaletteMount` `dynamic()`-imports it and mounts it on first open, keeping cmdk/dialog code out of every route's initial bundle; the AI chat UI (`AiChat`, AI SDK client, markdown) is a second dynamic import that loads only when someone asks a question. Because of that the cmd+k / Escape listener lives in `CommandPaletteProvider`, **not** in the palette: if the palette owned its own shortcut, the shortcut wouldn't exist until something else had already opened it. Keep it that way.
 
 Analytics is Umami (script in [app/layout.tsx](app/layout.tsx)).
 
 ## Environment
 
-Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_KEY`, `GITHUB_READ_USER_TOKEN`, `OPENAI_API_KEY`. The `/api/chat` function has raised memory/duration in [vercel.json](vercel.json).
+Copy [.env.example](.env.example). Keys: `SITE_URL`, `SPOTIFY_*`, `WAKATIME_API_KEY`, `GITHUB_READ_USER_TOKEN` (validated in [lib/env.ts](lib/env.ts), server-only). The assistant needs AI Gateway auth: automatic (OIDC) on Vercel; locally run `vercel link` + `vercel env pull` (writes a short-lived `VERCEL_OIDC_TOKEN`) or set `AI_GATEWAY_API_KEY`. `/api/chat` sets its own `maxDuration`.
 
 ## Commit messages
 
