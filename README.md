@@ -17,11 +17,11 @@ All content is static (`data/`, `common/constant/`). There is no database.
 
 ## Features
 
-### 🤖 Command palette with ChatGPT
+### 🤖 Command palette with an AI assistant
 
 You can access this feature by opening the command palette [cmd+k], then typing whatever you want to search/ask for.
 
-> **Note:** `/api/chat` runs as a serverless function, so a long OpenAI response can hit the execution timeout. Memory and `maxDuration` for that route are raised in [vercel.json](vercel.json); bump them further if your plan allows.
+> Answers stream from `/api/chat` through the [Vercel AI SDK](https://ai-sdk.dev) and AI Gateway (with fallback models), grounded only in the site's own public data. The route is protected by Vercel BotID and validates every request. Locally, run `vercel link` and `vercel env pull` to get Gateway credentials.
 
 ### 📊 Dashboard
 

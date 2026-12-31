@@ -1,41 +1,51 @@
-import ReactMarkdown from "react-markdown"
+import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
-import CodeBlock from "./CodeBlock"
 
 interface MarkdownRendererProps {
   children: string
 }
 
-const MarkdownRenderer = ({ children }: MarkdownRendererProps) => {
-  return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        a: (props) => (
-          <a
-            className="cursor-pointer text-teal-500 hover:text-teal-400 hover:underline"
-            {...props}
-          />
-        ),
-        p: (props) => <p {...props} />,
-        h2: (props) => (
-          <h2 className="text-foreground text-xl font-medium" {...props} />
-        ),
-        h3: (props) => (
-          <h3
-            className="text-foreground pt-4 text-lg leading-snug font-medium"
-            {...props}
-          />
-        ),
-        ol: (props) => (
-          <ol className="list-decimal space-y-3 pb-5 pl-10" {...props} />
-        ),
-        code: (props) => <CodeBlock {...props} />,
-      }}
-    >
+// react-markdown never renders raw HTML, so model output can't inject markup.
+const components: Components = {
+  a: ({ href, children }) => {
+    const isExternal = href?.startsWith("http") && !href.includes("premgautam")
+    return (
+      <a
+        href={href}
+        className="text-brand font-medium underline-offset-2 hover:underline"
+        {...(isExternal ? { target: "_blank", rel: "noopener" } : {})}
+      >
+        {children}
+      </a>
+    )
+  },
+  p: ({ children }) => <p className="leading-relaxed">{children}</p>,
+  ul: ({ children }) => (
+    <ul className="marker:text-muted-foreground list-disc space-y-1 pl-5">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="marker:text-muted-foreground list-decimal space-y-1 pl-5">
+      {children}
+    </ol>
+  ),
+  strong: ({ children }) => (
+    <strong className="text-foreground font-semibold">{children}</strong>
+  ),
+  code: ({ children }) => (
+    <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-[0.85em]">
+      {children}
+    </code>
+  ),
+}
+
+const MarkdownRenderer = ({ children }: MarkdownRendererProps) => (
+  <div className="space-y-3">
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
       {children}
     </ReactMarkdown>
-  )
-}
+  </div>
+)
 
 export default MarkdownRenderer

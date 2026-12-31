@@ -1,5 +1,4 @@
 export { default as AnimatedBars } from "@/components/blocks/AnimatedBars"
-export { default as CodeBlock } from "@/components/blocks/CodeBlock"
 export { default as CommandPalette } from "@/components/blocks/CommandPalette"
 export { default as MarkdownRenderer } from "@/components/blocks/MarkdownRenderer"
 export { default as NowPlayingBar } from "@/components/blocks/NowPlayingBar"
